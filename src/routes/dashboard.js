@@ -13,4 +13,8 @@ router.get("/kpiAlerta/:idEmpresaVincular", function (req, res) {
     dashboardController.KpiAlerta(req, res);
 })
 
+router.get("/kpiUmidade/:fkSensor", function (req, res) {
+    dashboardController.kpiUmidade(req, res);
+})
+
 module.exports = router;
