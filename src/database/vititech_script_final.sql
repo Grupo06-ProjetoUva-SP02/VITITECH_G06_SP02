@@ -243,11 +243,27 @@ GROUP BY
 
 -- TESTE DE SELECT DO MODEL
 SELECT
-    p.idPropriedade,
-    p.filial,
-    p.alertas
-FROM vw_propriedades AS p
-JOIN usuario AS u
-    ON u.fk_empresa = p.fk_empresa
-WHERE u.idUsuario = 1
-ORDER BY p.idPropriedade;
+      p.idPropriedade,
+      p.filial,
+      p.alertas
+    FROM vw_propriedades AS p
+    JOIN usuario AS u
+      ON u.fk_empresa = p.fk_empresa
+    WHERE u.idUsuario = 1
+    ORDER BY p.idPropriedade;
+    
+-- SELECT PROPRIEDADES POR USUARIO
+SELECT p.idPropriedade, p.filial
+    FROM propriedade AS p
+    JOIN usuario AS u ON u.fk_empresa = p.fk_empresa
+    WHERE u.idUsuario = 1
+      AND p.idPropriedade = 1;
+      
+-- SELECT DE ALERTAS POR PROPRIEDADE
+SELECT r.umidade, r.data_horario, r.nivel_alerta, r.idSensor, r.idBaia
+    FROM vw_relatorio AS r
+    JOIN propriedade AS p ON p.idPropriedade = r.idPropriedade
+    JOIN usuario AS u ON u.fk_empresa = p.fk_empresa
+    WHERE u.idUsuario = 1
+      AND r.idPropriedade = 1
+    ORDER BY r.data_horario DESC;
