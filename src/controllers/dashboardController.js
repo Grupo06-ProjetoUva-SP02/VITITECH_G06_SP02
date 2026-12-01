@@ -38,6 +38,7 @@ function KpiAlerta(req, res) {
 
 }
 
+<<<<<<< HEAD
 function KpiUmidade(req, res) {
     var idEmpresaVincular = req.params.idEmpresaVincular;
 
@@ -49,6 +50,19 @@ function KpiUmidade(req, res) {
     } else {
 
         dashboardModel.KpiUmidade(idEmpresaVincular)
+=======
+function kpiUmidade(req, res) {
+    var fkSensor = req.params.fkSensor;
+
+    console.log(fkSensor);
+
+    if (fkSensor == undefined) {
+
+        return res.status(400).send("fkSensor está undefined!");
+    } else {
+
+        dashboardModel.kpiUmidade(fkSensor)
+>>>>>>> f1b0b0a39998ef423d1e58d8dc75f8709d5bee19
             .then(
                 function (resultado) {
                     res.json(resultado);
@@ -71,5 +85,9 @@ function KpiUmidade(req, res) {
 module.exports = {
     incidenciaMaiorMenor,
     KpiAlerta,
+<<<<<<< HEAD
     KpiUmidade
+=======
+    kpiUmidade
+>>>>>>> f1b0b0a39998ef423d1e58d8dc75f8709d5bee19
 };

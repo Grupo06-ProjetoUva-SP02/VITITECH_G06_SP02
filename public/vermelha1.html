@@ -114,9 +114,15 @@
             <div class="imgKpi">
                 <img src="assets/img/aguinha2.png" alt="Ícone de umidade">
             </div>
+<<<<<<< HEAD
             <h3 style="color: #3a3737;" class="umidadeKpi">Umidade Atual</h3>
             <h1 id="kpi_umidade"></h1>
             <h3 class="text" id="faixa_umidade"></h3>
+=======
+            <h3 style="color: #e6dee8;" class="umidadeKpi">Umidade Atual</h3>
+            <h1 id="kpi_umidade">%</h1>
+            <h3 class="text">Abaixo da faixa ideal</h3>
+>>>>>>> f1b0b0a39998ef423d1e58d8dc75f8709d5bee19
             </div>
 
             <div class="kpi">
@@ -162,15 +168,29 @@
 
 <script>
 
+        window.onload = function () { // coloca as duas plotagens de grafico para a criaçao e o id do canvas
+        const idBaia = sessionStorage.ID_BAIA || 1;
+        obterDadosGrafico(idBaia, "tempo_real");
+        obterDadosGrafico(idBaia, "ultimas");
+    }
+
+    let proximaAtualizacao;
+
+
     window.addEventListener('load', fet);
 
     var totalAlertasHoje = document.getElementById(`kpi_alerta`);
     var comparacaoAlertaOntem = document.getElementById(`comparacaoAlerta`);
+<<<<<<< HEAD
 
     var umidade_atual = document.getElementById(`kpi_umidade`);
 
     var faixa_umidade = document.getElementById(`faixa_umidade`);
 
+=======
+    var umidadeAtual = document.getElementById(`kpi_umidade`);
+    
+>>>>>>> f1b0b0a39998ef423d1e58d8dc75f8709d5bee19
     function kpi_alerta(idEmpresaVincular) {
         fetch(`/dashboard/KpiAlerta/${idEmpresaVincular}`, { cache: 'no-store' }).then(function (response) {
             if (response.ok) {
@@ -198,6 +218,7 @@
             });
     } kpi_alerta(sessionStorage.getItem('ID_USUARIO'))
 
+<<<<<<< HEAD
     function obterStatusUmidade(valor) {
     const umidade = Number(valor);
     if (umidade >= 40 && umidade <= 70) return 'bom';
@@ -207,10 +228,15 @@
 
     function kpi_umidade(idEmpresaVincular) {
         fetch(`/dashboard/KpiUmidade/${idEmpresaVincular}`, { cache: 'no-store' }).then(function (response) {
+=======
+    function kpi_umidade(fkSensor) {
+        fetch(`/dashboard/kpiUmidade/${fkSensor}`, { cache: 'no-store' }).then(function (response) {
+>>>>>>> f1b0b0a39998ef423d1e58d8dc75f8709d5bee19
             if (response.ok) {
                 response.json().then(function (resposta) {
                     console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
 
+<<<<<<< HEAD
                     umidade_atual.textContent = `${resposta[0].umidade_atual}%`;
 
                     const cardUmidade = document.querySelector('.kpi.estadoKpi');
@@ -229,6 +255,9 @@
                     } else {
                         faixa_umidade.textContent = `A faixa de umidade está RUIM`;
                     }
+=======
+                    umidadeAtual.textContent = resposta[0].umidade_atual;
+>>>>>>> f1b0b0a39998ef423d1e58d8dc75f8709d5bee19
 
                 });
             } else {
@@ -240,6 +269,7 @@
             });
     } kpi_umidade(sessionStorage.getItem('ID_USUARIO'))
 
+<<<<<<< HEAD
 
  function commonOptions() {
         return {
@@ -249,215 +279,352 @@
             plugins: {
                 legend: {
                     display: false
+=======
+//  function commonOptions() {
+//         return {
+//             indexAxis: "x",
+//             responsive: true,
+//             maintainAspectRatio: false,
+//             plugins: {
+//                 legend: {
+//                     display: false
+//                 }
+//             },
+//             scales: {
+//                 y: {
+//                     beginAtZero: true,
+//                     ticks: {
+//                         precision: 0
+//                     }
+//                 }
+//             }
+//         };
+//     }
+
+//     function createChartBar(id, dados, opcoes) {
+//         var canvas = document.getElementById(id);
+
+//         return new Chart(canvas, {
+//             type: "bar",
+//             data: dados,
+//             options: opcoes
+//         });
+//     }
+
+
+//     var graficoLinhas = null;
+
+//     var linhasData = {
+//         labels: [],
+//         datasets: [
+//             {
+//                 label: "Umidade máxima",
+//                 data: [],
+//                 backgroundColor: '#204fc1'
+//             },
+//             {
+//                 label: "Umidade mínima",
+//                 data: [],
+//                 backgroundColor: '#8B0000'
+//             }]
+//     };
+
+//     graficoLinhas = createChartBar(
+//             "mediaPeriodo",
+//             linhasData,
+//             commonOptions()
+//     );
+
+
+//   function fet() {
+//     fetch(`/dashboard/incidenciaMaiorMenor`)
+//       .then(function (response) {
+//         if (response.ok) {
+//             return response.json();
+//         } else {
+//           console.error("Nenhum dado encontrado ou erro na API");
+//         }
+//       })
+
+//       .then(function (dados) {
+//         let umidadeMax = [];
+//         let umidadeMin = [];
+//         let diaSemana = [];
+
+//         console.log("oi", dados);
+//         console.log("oi", dados.length);
+
+//         for (let i = 0; i < dados.length; i++) {
+//             umidadeMax.push(dados[i].umidade_maxima);
+//             umidadeMin.push(dados[i].umidade_minima);
+//             diaSemana.push(dados[i].dia_semana);
+//         }
+
+//         graficoLinhas.data.labels = diaSemana
+//         graficoLinhas.data.datasets[0].data = umidadeMax
+//         graficoLinhas.data.datasets[1].data = umidadeMin
+
+//         graficoLinhas.update()
+
+
+//       })
+
+//       .catch(function (error) {
+//         console.error(
+//           `Erro na obtenção dos dados p/ gráfico: ${error.message}`,
+//         );
+//       });
+//   }
+
+
+//     // gradiante no gráfico
+//     const ctx = umidadePeriodo.getContext('2d');
+
+//     const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+
+//     gradient.addColorStop(0, '#581f6c7c');
+//     gradient.addColorStop(1, '#FFFFFF00');
+
+//     const mediaPeriodo = document.getElementById('mediaPeriodo');
+
+//     // Definição dos limites dos graficos.
+//     const limiteInferior = 40;
+//     const limiteSuperior = 70;
+
+//     new Chart(umidadePeriodo, {
+//         type: 'line',
+
+//         data: {
+//             labels: ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00'],
+//             datasets: [{
+//                 label: 'Umidade do solo por período',
+//                 data: [50, 60, 70, 80, 50, 21],
+//                 borderWidth: 3,
+//                 borderColor: '#9145a5',
+//                 backgroundColor: gradient,
+
+//                 fill: true,
+//                 tension: 0.3
+//             }]
+//         },
+
+//         options: {
+//             responsive: true,
+//             maintainAspectRatio: false,
+
+//             scales: {
+//                 y: {
+//                     min: 0,
+//                     max: 100,
+//                     ticks: {
+//                         stepSize: 10,
+//                         callback: (valor) => `${valor}%`
+//                     }
+//                 }
+//             }
+//         },
+
+//         plugins: [{
+//             id: 'linhas-referencia',
+
+//             beforeDatasetsDraw(chart) {
+//                 const { ctx, chartArea, scales } = chart;
+//                 if (!chartArea) return;
+
+//                 const limites = [
+//                     { valor: limiteInferior, texto: 'Limite inferior' },
+//                     { valor: limiteSuperior, texto: 'Limite superior' }
+//                 ];
+
+//                 ctx.save();
+//                 ctx.strokeStyle = '#ef4444';
+//                 ctx.fillStyle = '#b91c1c';
+//                 ctx.lineWidth = 2;
+//                 ctx.font = '600 12px Arial';
+//                 ctx.textAlign = 'right';
+//                 ctx.textBaseline = 'bottom';
+
+//                 limites.forEach(({ valor, texto }) => {
+//                     if (valor < scales.y.min || valor > scales.y.max) return;
+
+//                     const posicaoY = scales.y.getPixelForValue(valor);
+
+//                     // Aqui é onde o chartJS desenha o gráfico.
+//                     ctx.beginPath();
+//                     ctx.moveTo(chartArea.left, posicaoY);
+//                     ctx.lineTo(chartArea.right, posicaoY);
+//                     ctx.stroke();
+
+//                     // Identifica aonde é o limite.
+//                     ctx.fillText(
+//                         `${texto}: ${valor}%`,
+//                         chartArea.right - 8,
+//                         posicaoY - 6
+//                     );
+//                 });
+
+//                 ctx.restore();
+//             }
+//         }]
+//     });
+    
+//     new Chart(mediaPeriodo, {
+//         type: 'bar',
+//         data: {
+//             labels: ['Segunda-Feira', 'Terça-Feira', 'Quarta-Feira', 'Quinta-Feira', 'Sexta-Feira'],
+
+//             // aqui é onde define os dados do gráfico de barras
+//             datasets: [{
+//                 label: 'Umidade mínima',
+//                 data: [50, 60, 70, 80, 60, 70],
+//                 borderRadius: 25,
+//                 backgroundColor: '#0ED425',
+//             },
+//             {
+//                 label: 'Umidade máxima',
+//                 data: [60, 70, 80, 90, 70, 85],
+//                 borderWidth: 1,
+//                 backgroundColor: '#FF5850',
+//                 borderRadius: 25,
+//             }]
+//         },
+//         options: {
+//             responsive: true,
+//             maintainAspectRatio: false,
+//             scales: {
+//                 y: {
+//                     beginAtZero: true
+//                 }
+//             }
+
+//         }
+//     });
+
+        function obterDadosGrafico(idBaia, tipoGrafico) {
+
+        let rota = "";
+
+        if (tipoGrafico == "ultimas") { // e a rota que ele pega para emcaminhar o grafico
+            rota = `/medidas/ultimas/${idBaia}`;
+        }
+        if (tipoGrafico == "tempo_real") { // e a rota que ele pega para emcaminhar o grafico
+            rota = `/medidas/tempo-real/${idBaia}`;
+        }
+
+        if (proximaAtualizacao != undefined && tipoGrafico == "tempo_real") {
+            clearTimeout(proximaAtualizacao);
+        }
+
+        fetch(rota, { cache: 'no-store' }).then(function (response) { // busca os dados do banco e lista que usaremos mais na frente
+            if (response.ok) {
+                response.json().then(function (resposta) {
+                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+
+                    plotarGrafico(resposta, idBaia, tipoGrafico);
+                });
+            } else {
+                console.error('Nenhum dado encontrado ou erro na API');
+            }
+        })
+            .catch(function (error) {
+                console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+            });
+    }
+
+    function plotarGrafico(resposta, idBaia, tipoGrafico) {  // aqui começa a criar o grafico
+
+        console.log('iniciando plotagem do gráfico...');
+
+        let labels = [];
+
+        let dados = {
+            labels: labels,
+            datasets: []
+        };
+
+        let idCanvas = ""; // id do canvas começa vazio para poder deixar a plotagem de dois graficos ao mesmo tempo e ir alterrando
+        let tipoChart = "line";
+
+        if (tipoGrafico == "tempo_real") {  
+            idCanvas = "umidadePeriodo";
+            tipoChart = "line";
+// esse if direciona os dados para um grafico e muda as configuraçoes 
+            let umidade_real = [];
+
+            for (i = 0; i < resposta.length; i++) { // for de plotagem labels e a parte de baixo do grafico
+                var registro = resposta[i];
+                labels.push(registro.momento_grafico);
+                umidade_real.push(registro.umidade); // lista que faz a parte de cima  
+                // dica usa os dados que voce ja tem aqui para criar a kpi que falta 
+            }
+
+            dados.datasets.push({
+                label: 'Umidade',
+                data: umidade_real,
+                borderColor: '#8d4899',
+                backgroundColor: 'rgba(141, 72, 153, 0.2)',
+                fill: true,
+                tension: 0.3
+            });
+
+        } else if (tipoGrafico == "ultimas") { // muda as outras configuraçoes  e plota o outro grafico 
+            idCanvas = "mediaPeriodo";
+            tipoChart = "bar";
+
+            let umidade_max = [];
+            let umidade_min = [];
+
+            for (i = 0; i < resposta.length; i++) { // da os dados de plotagem 
+                var registro = resposta[i];
+                labels.push(registro.dia_semana); // pega do banco e plota com as semanas 
+                umidade_max.push(registro.umidade_maxima);
+                umidade_min.push(registro.umidade_minima);
+            }
+
+            dados.datasets.push(
+                {
+                    label: 'Umidade Máxima',
+                    data: umidade_max,
+                    backgroundColor: '#4caf50'
+                },
+                {
+                    label: 'Umidade Mínima',
+                    data: umidade_min,
+                    backgroundColor: '#e53935'
+>>>>>>> f1b0b0a39998ef423d1e58d8dc75f8709d5bee19
                 }
-            },
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: {
-                        precision: 0
+            );
+        }
+
+        var config = {
+            type: tipoChart,
+            data: dados,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: "bottom"
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
                     }
                 }
             }
         };
-    }
 
-    function createChartBar(id, dados, opcoes) {
-        var canvas = document.getElementById(id);
-
-        return new Chart(canvas, {
-            type: "bar",
-            data: dados,
-            options: opcoes
-        });
-    }
-
-
-    var graficoLinhas = null;
-
-    var linhasData = {
-        labels: [],
-        datasets: [
-            {
-                label: "Umidade máxima",
-                data: [],
-                backgroundColor: '#204fc1'
-            },
-            {
-                label: "Umidade mínima",
-                data: [],
-                backgroundColor: '#8B0000'
-            }]
-    };
-
-    graficoLinhas = createChartBar(
-            "mediaPeriodo",
-            linhasData,
-            commonOptions()
-    );
-
-
-  function fet() {
-    fetch(`/dashboard/incidenciaMaiorMenor`)
-      .then(function (response) {
-        if (response.ok) {
-            return response.json();
-        } else {
-          console.error("Nenhum dado encontrado ou erro na API");
-        }
-      })
-
-      .then(function (dados) {
-        let umidadeMax = [];
-        let umidadeMin = [];
-        let diaSemana = [];
-
-        console.log("oi", dados);
-        console.log("oi", dados.length);
-
-        for (let i = 0; i < dados.length; i++) {
-            umidadeMax.push(dados[i].umidade_maxima);
-            umidadeMin.push(dados[i].umidade_minima);
-            diaSemana.push(dados[i].dia_semana);
-        }
-
-        graficoLinhas.data.labels = diaSemana
-        graficoLinhas.data.datasets[0].data = umidadeMax
-        graficoLinhas.data.datasets[1].data = umidadeMin
-
-        graficoLinhas.update()
-
-
-      })
-
-      .catch(function (error) {
-        console.error(
-          `Erro na obtenção dos dados p/ gráfico: ${error.message}`,
+        let myChart = new Chart(
+            document.getElementById(idCanvas),
+            config
         );
-      });
-  }
 
+        // if (tipoGrafico == "tempo_real") {
+        //     setTimeout(() => atualizarGrafico(idBaia, dados, myChart), 2000);
+        // }
+    }
 
-    // gradiante no gráfico
-    const ctx = umidadePeriodo.getContext('2d');
-
-    const gradient = ctx.createLinearGradient(0, 0, 0, 400);
-
-    gradient.addColorStop(0, '#581f6c7c');
-    gradient.addColorStop(1, '#FFFFFF00');
-
-    const mediaPeriodo = document.getElementById('mediaPeriodo');
-
-    // Definição dos limites dos graficos.
-    const limiteInferior = 40;
-    const limiteSuperior = 70;
-
-    new Chart(umidadePeriodo, {
-        type: 'line',
-
-        data: {
-            labels: ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00'],
-            datasets: [{
-                label: 'Umidade do solo por período',
-                data: [50, 60, 70, 80, 50, 21],
-                borderWidth: 3,
-                borderColor: '#9145a5',
-                backgroundColor: gradient,
-
-                fill: true,
-                tension: 0.3
-            }]
-        },
-
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-
-            scales: {
-                y: {
-                    min: 0,
-                    max: 100,
-                    ticks: {
-                        stepSize: 10,
-                        callback: (valor) => `${valor}%`
-                    }
-                }
-            }
-        },
-
-        plugins: [{
-            id: 'linhas-referencia',
-
-            beforeDatasetsDraw(chart) {
-                const { ctx, chartArea, scales } = chart;
-                if (!chartArea) return;
-
-                const limites = [
-                    { valor: limiteInferior, texto: 'Limite inferior' },
-                    { valor: limiteSuperior, texto: 'Limite superior' }
-                ];
-
-                ctx.save();
-                ctx.strokeStyle = '#ef4444';
-                ctx.fillStyle = '#b91c1c';
-                ctx.lineWidth = 2;
-                ctx.font = '600 12px Arial';
-                ctx.textAlign = 'right';
-                ctx.textBaseline = 'bottom';
-
-                limites.forEach(({ valor, texto }) => {
-                    if (valor < scales.y.min || valor > scales.y.max) return;
-
-                    const posicaoY = scales.y.getPixelForValue(valor);
-
-                    // Aqui é onde o chartJS desenha o gráfico.
-                    ctx.beginPath();
-                    ctx.moveTo(chartArea.left, posicaoY);
-                    ctx.lineTo(chartArea.right, posicaoY);
-                    ctx.stroke();
-
-                    // Identifica aonde é o limite.
-                    ctx.fillText(
-                        `${texto}: ${valor}%`,
-                        chartArea.right - 8,
-                        posicaoY - 6
-                    );
-                });
-
-                ctx.restore();
-            }
-        }]
-    });
-    
-    new Chart(mediaPeriodo, {
-        type: 'bar',
-        data: {
-            labels: ['Segunda-Feira', 'Terça-Feira', 'Quarta-Feira', 'Quinta-Feira', 'Sexta-Feira'],
-
-            // aqui é onde define os dados do gráfico de barras
-            datasets: [{
-                label: 'Umidade mínima',
-                data: [50, 60, 70, 80, 60, 70],
-                borderRadius: 25,
-                backgroundColor: '#0ED425',
-            },
-            {
-                label: 'Umidade máxima',
-                data: [60, 70, 80, 90, 70, 85],
-                borderWidth: 1,
-                backgroundColor: '#FF5850',
-                borderRadius: 25,
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-                y: {
-                    beginAtZero: true
-                }
-            }
-
-        }
-    });
 </script>
