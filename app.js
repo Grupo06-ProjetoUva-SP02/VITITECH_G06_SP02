@@ -21,6 +21,7 @@ var avisosRouter = require("./src/routes/avisos");
 var medidasRouter = require("./src/routes/medidas");
 var empresasRouter = require("./src/routes/empresas");
 var dashboardRouter = require("./src/routes/dashboard");
+var propriedadesRouter = require("./src/routes/propriedades");
 
 
 app.use(express.json());
@@ -35,6 +36,7 @@ app.use("/avisos", avisosRouter);
 app.use("/medidas", medidasRouter);
 app.use("/empresas", empresasRouter);
 app.use("/dashboard", dashboardRouter);
+app.use("/propriedades", propriedadesRouter);
 
 app.listen(PORTA_APP, function () {
     console.log(`
