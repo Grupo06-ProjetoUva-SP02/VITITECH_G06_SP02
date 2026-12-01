@@ -112,11 +112,11 @@
         <div class="kpis">
             <div class="kpi estadoKpi">
             <div class="imgKpi">
-                <img src="assets/img/atencao.png" alt="Ícone de umidade">
+                <img src="assets/img/aguinha2.png" alt="Ícone de umidade">
             </div>
-            <h3 style="color: #e6dee8;" class="umidadeKpi">Umidade Atual</h3>
-            <h1>21%</h1>
-            <h3 class="text">Abaixo da faixa ideal</h3>
+            <h3 style="color: #3a3737;" class="umidadeKpi">Umidade Atual</h3>
+            <h1 id="kpi_umidade"></h1>
+            <h3 class="text" id="faixa_umidade"></h3>
             </div>
 
             <div class="kpi">
@@ -166,7 +166,11 @@
 
     var totalAlertasHoje = document.getElementById(`kpi_alerta`);
     var comparacaoAlertaOntem = document.getElementById(`comparacaoAlerta`);
-    
+
+    var umidade_atual = document.getElementById(`kpi_umidade`);
+
+    var faixa_umidade = document.getElementById(`faixa_umidade`);
+
     function kpi_alerta(idEmpresaVincular) {
         fetch(`/dashboard/KpiAlerta/${idEmpresaVincular}`, { cache: 'no-store' }).then(function (response) {
             if (response.ok) {
@@ -193,6 +197,49 @@
                 console.error(`Erro na obtenção dos dados p/ Kpi: ${error.message}`);
             });
     } kpi_alerta(sessionStorage.getItem('ID_USUARIO'))
+
+    function obterStatusUmidade(valor) {
+    const umidade = Number(valor);
+    if (umidade >= 40 && umidade <= 70) return 'bom';
+    if ((umidade >= 35 && umidade < 40) || (umidade > 70 && umidade <= 75)) return 'atencao';
+    return 'ruim';
+}
+
+    function kpi_umidade(idEmpresaVincular) {
+        fetch(`/dashboard/KpiUmidade/${idEmpresaVincular}`, { cache: 'no-store' }).then(function (response) {
+            if (response.ok) {
+                response.json().then(function (resposta) {
+                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+
+                    umidade_atual.textContent = `${resposta[0].umidade_atual}%`;
+
+                    const cardUmidade = document.querySelector('.kpi.estadoKpi');
+
+                    const status = obterStatusUmidade(resposta[0].umidade_atual);
+
+                    cardUmidade.classList.remove('kpi-status-bom', 'kpi-status-atencao', 'kpi-status-ruim');
+
+                    cardUmidade.classList.add(`kpi-status-${status}`);
+
+                    if(resposta[0].umidade_atual >= 40 && resposta[0].umidade_atual <= 70) {
+                        faixa_umidade.textContent = `A faixa de umidade está no ideal`;
+                    } 
+                    else if ((resposta[0].umidade_atual >= 35 && resposta[0].umidade_atual < 40) || (resposta[0].umidade_atual > 70 && resposta[0].umidade_atual <= 75)) {
+                        faixa_umidade.textContent = `A faixa de umidade está em ATENÇÃO`;
+                    } else {
+                        faixa_umidade.textContent = `A faixa de umidade está RUIM`;
+                    }
+
+                });
+            } else {
+                console.error('Nenhum dado encontrado ou erro na API');
+            }
+        })
+            .catch(function (error) {
+                console.error(`Erro na obtenção dos dados p/ Kpi: ${error.message}`);
+            });
+    } kpi_umidade(sessionStorage.getItem('ID_USUARIO'))
+
 
  function commonOptions() {
         return {
