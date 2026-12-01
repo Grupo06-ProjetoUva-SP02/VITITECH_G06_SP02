@@ -10,7 +10,7 @@ function buscarPropriedadesPorUsuario(idUsuario) {
     JOIN usuario AS u
       ON u.fk_empresa = p.fk_empresa
     WHERE u.idUsuario = ${idUsuario}
-    ORDER BY p.idPropriedade;
+    ORDER BY p.alertas DESC, p.filial ASC;
   `;
 
   console.log("Executando a instrução SQL: \n" + instrucaoSql);
