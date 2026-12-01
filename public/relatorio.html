@@ -1,18 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="#">
-    <link rel="icon" type="image/svg+xml" href="../../assets/img/logo.svg">
-    <link rel="stylesheet" href="/src/dashboard/dashboard.css">
-    <!-- Importa o script do chartJS -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <title>Perfil Vititech</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+    <link rel="stylesheet" href="relatorio.css">
+    <script src="js/sessao.js"></script>
+    <title>Relatórios | Vititech</title>
 </head>
 
-<body>
+<body onload="exibirAlertas()">
 
     <div class="janela">
 
@@ -20,12 +18,12 @@
 
             <div class="title">
                 <div class="icon">
-                    <img src="../../assets/img/logo.svg" alt="">
+                    <img src="assets/img/logo.svg" alt="">
                 </div>
                 <h1>Vititech</h1>
 
             </div>
-<!-- 
+            <!--
             <div class="btn-nav">
                 <div class="icon">
                     <img src="../../assets/img/visao_geral.svg" alt="">
@@ -40,210 +38,229 @@
                 <a href="#">
                     <h3>Baias</h3>
                 </a>
-            </div>
-
-            <div class="btn-nav-white">
-                <div class="icon">
-                    <img src="../../assets/img/alerta.svg" alt="">
-                </div>
-                <a href="#">
-                    <h3>Alertas</h3>
-                </a>
-            </div>
-
-            <div class="btn-nav-white">
-                <div class="icon">
-                    <img src="../../assets/img/relatorio.svg" alt="">
-                </div>
-                <a href="#">
-                    <h3>Relatórios</h3>
-                </a>
-            </div>
-
-            <div class="btn-nav-white">
-                <div class="icon">
-                    <img src="../../assets/img/configuracao.svg" alt="">
-                </div>
-                <a href="#">
-                    <h3>Configurações</h3>
-                </a>
-            </div>
-
-            <div class="btn-nav-white">
-                <div class="icon">
-                    <img src="../../assets/img/user.svg" alt="">
-                </div>
-                <a href="#">
-                    <h3>Usuário</h3>
-                </a>
             </div> -->
 
+
             <nav class="btn-nav">
-            <a href="/src/dashboard/pagina_user.html">
-                <img src="../../assets/img/visao_geral.svg" alt="">Visão Geral
-            </a>
 
-            <a href="baias.html">
-                <img src="../../assets/img/baias.svg" alt="">Baias
-            </a>
+                <a href="visao_geral.html">
+                    <img src="assets/img/visao_geral.svg" alt="">Visão Geral
+                </a>
 
-            <a href="alertas.html">
-                <img src="../../assets/img/alerta.svg" alt="">Alertas
-            </a>
 
-            <a href="/src/relatorio/relatorio.html" class="ativo">
-                <img src="../../assets/img/relatorio.svg" alt="">Relatórios
-            </a>
+                <a href="relatorio.html" class="ativo">
+                    <img src="assets/img/relatorio.svg" alt="">Relatórios
+                </a>
 
-            <a href="configuracoes.html">
-                <img src="../../assets/img/configuracao.svg" alt="">Configurações
-            </a>
-
-            <a href="usuario.html">
-                <img src="../../assets/img/user.svg" alt="">Usuário
-            </a>
             </nav>
 
             <div class="btn-logout" onclick="limparSessao()">
-                <div class="icon">
-                    <img src="../../assets/img/icone_sair.svg" alt="">
-                </div>
-                <h3>Sair</h3>
+                <a href="login.html" class="icon">
+                    <img src="assets/img/icone_sair.svg" alt=""> Sair
+                </a>
             </div>
 
         </div>
 
-        <div class="header right">
-
-            <div class="title">
-                <h2>Baias</23>
-            </div>
-
-            <div class="card">
-                <div class="container">
-                    <h3>01</h3>
-                </div>
-                <h3>Baia 01 | 21%</h3>
-            </div>
-
-            <div class="card">
-                <div class="container">
-                    <h3>02</h3>
-                </div>
-                <h3>Baia 02 | 21%</h3>
-            </div>
-
-            <div class="card">
-                <div class="container">
-                    <h3>03</h3>
-                </div>
-                <h3>Baia 03 | 21%</h3>
-            </div>
+        <div class="visao_geral">
+            <h2 id="tituloRelatorio">Relatórios de alertas</h2>
+            <p class="text" id="descricaoRelatorio">Acompanhe os alertas de cada propriedade.</p>
         </div>
 
-        <div class="kpi1">
-            <div class="container">
-                <img src="../../assets/img/icone_bola.svg" alt="">
-                <img src="../../assets/img/umidade.svg" alt="">
-
-            </div>
-            <h3>Umidade Atual</h3>
-            <h1>21%</h1>
-            <h3>Abaixo da faixa ideal</h3>
+        <div id="navegacaoRelatorio" class="navegacao-relatorio" hidden>
+            <a href="relatorio.html">Voltar às propriedades</a>
         </div>
-
-        <div class="kpi2">
-            <div class="container">
-                <img src="../../assets/img/icone_bola.svg" alt="">
-                <img src="../../assets/img/seta_aumento.svg" alt="">
+        <p id="mensagemRelatorio" class="mensagem-relatorio" role="status">Carregando propriedades...</p>
+        <div class="card" id="cardAlertas"></div>
+        <div id="detalheRelatorio" class="detalhe-relatorio" hidden>
+            <p>Total de alertas registrados: <b id="totalAlertas">0</b></p>
+            <div id="tabelaAlertas" class="tabela-alertas" hidden>
+                <table>
+                    <caption>Histórico de alertas da propriedade</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Data e hora</th>
+                            <th scope="col">Baia</th>
+                            <th scope="col">Sensor</th>
+                            <th scope="col">Umidade (%)</th>
+                            <th scope="col">Nível de alerta</th>
+                        </tr>
+                    </thead>
+                    <tbody id="linhasAlertas"></tbody>
+                </table>
             </div>
-            <h3>Crescimento da umidade do solo</h3>
-            <h1>+15,03%</h1>
-        </div>
-
-        <div class="kpi3">
-            <div class="container">
-                <img src="../../assets/img/icone_bola.svg" alt="">
-                <img src="../../assets/img/umidade.svg" alt="">
-
-            </div>
-            <h3>Faixa de umidade no solo ideal</h3>
-            <h1>40% - 70%</h1>
         </div>
     </div>
-
-    <div id="grafico1" style="height:50vh; width:900vw">
-        <canvas id="umidadePeriodo"></canvas>
-    </div>
-    <div id="grafico2" style="position: relative; height:40vh; width:80vw">
-        <canvas id="mediaPeriodo"></canvas>
-    </div>
-
-    </div>
-
-</body>
-
-</html>
 
 <script>
-  const umidadePeriodo = document.getElementById('umidadePeriodo');
-  const mediaPeriodo = document.getElementById('mediaPeriodo');
+    function exibirAlertas() {
+        var idUsuario = Number(sessionStorage.ID_USUARIO);
 
-  new Chart(umidadePeriodo, {
-    type: 'line',
-    data: {
-      labels: ['10:00', '11:00', '12:00', '13:00','14:00','15:00'],
-      datasets: [{
-        label: 'Umidade do solo por período',
-        data: [50, 60, 70, 80,50,70],
-        borderWidth: 3,
-        borderColor: '#8d4899',
-        backgroundColor: '#8d4899',
-      }]
-    },
-    options: {
-      scales: {
-        y: {
-          beginAtZero: true
+        // isSafeInteger verifica se o número é inteiro 
+        if (!Number.isSafeInteger(idUsuario) || idUsuario <= 0) {
+            window.location = "login.html"; //se o ID não for válido e positivo, volta pro login.
+            return;
         }
-      }
-    }
-  });
 
-  new Chart(mediaPeriodo, {
-    type: 'bar',
-    data: {
-      labels: ['10:00', '11:00', '12:00', '13:00','14:00','15:00'],
+        // window.location.search é a parte da URL que começa com "?".
+        // Exemplo: para pegar a segunda propriedade, a URL fica relatorio.html?idPropriedade=2, com o location search contendo "?idPropriedade=2".
+        // URLSearchParams lê e organiza esses parâmetros para consultarmos seus valores.
+        var parametros = new URLSearchParams(window.location.search);
 
-      // define os dados do gráfico de barras
-      datasets: [{
-        label: 'Umidade mínima',
-        data: [50, 60, 70, 80,60,70],
-        backgroundColor: 'green',
-        borderRadius: 5
-      },
-      {
-        // dados da média
-        label: 'Média da umidade do solo (%)',
-        data: [55, 65, 75, 85,55,75],
-        borderWidth: 1,
-        backgroundColor: '#8d4899',
-        borderRadius: 5
-      },
-      {
-        label: 'Umidade máxima',
-        data: [60, 70, 80, 90,70,85],
-        borderWidth: 1,
-        backgroundColor: 'red',
-        borderRadius: 5
-      }]
-    },
-    options: {
-      scales: {
-        y: {
-          beginAtZero: true
+        // get("idPropriedade") retorna o texto "2", ou null se o parâmetro não existir.
+        // Sem esse parâmetro, mostra os cards. Com ele, mostra o relatório.
+        var idPropriedade = parametros.get("idPropriedade");
+        if (idPropriedade === null) {
+            return exibirPropriedades(idUsuario);
         }
-      }
+
+        // hidden = true esconde o elemento; hidden = false mostra o elemento.
+        document.getElementById("cardAlertas").hidden = true;
+        document.getElementById("navegacaoRelatorio").hidden = false;
+
+        // Como o valor veio da URL como texto, convertemos para número e validamos.
+        idPropriedade = Number(idPropriedade);
+        if (!Number.isSafeInteger(idPropriedade) || idPropriedade <= 0) {
+            document.getElementById("mensagemRelatorio").textContent = "ID da propriedade inválido. Volte às propriedades e selecione um card.";
+            return;
+        }
+
+        return exibirAlertasDaPropriedade(idUsuario, idPropriedade);
     }
-  });
+
+    function exibirPropriedades(idUsuario) {
+        var cardAlertas = document.getElementById("cardAlertas");
+        var mensagemRelatorio = document.getElementById("mensagemRelatorio");
+
+        cardAlertas.innerHTML = "";
+        // textContent coloca um texto dentro do elemento, sem interpretá-lo como HTML.
+        mensagemRelatorio.textContent = "Carregando propriedades...";
+
+        return fetch(`/propriedades/usuario/${idUsuario}`).then(function (resposta) {
+            if (resposta.ok) {
+                return resposta.json();
+            }
+
+            throw new Error("Não foi possível buscar as propriedades.");
+        }).then(function (propriedades) {
+            if (propriedades.length == 0) {
+                mensagemRelatorio.textContent = "Nenhuma propriedade cadastrada para sua empresa.";
+                return;
+            }
+
+            mensagemRelatorio.textContent = "";
+
+            propriedades.forEach(function (item) {
+                var card = document.createElement("div");
+                card.className = "card-alerta";
+                card.innerHTML = `
+                    <p class="propriedade"><b></b></p>
+                    <p class="status">Total de alertas registrados</p>
+                    <p class="total-alertas"></p>
+                    <a class="ver-alertas">Ver alertas</a>
+                `;
+                card.querySelector(".propriedade b").textContent = item.filial; // Define o texto dentro da tag b da propriedade como o nome da filiam
+                card.querySelector(".total-alertas").textContent = item.alertas; // Faz a mesma coisa, mas com a quantidade de alertas
+
+                // Define o conteúdo do ver alertas como um link (href), sendo o idPropriedade o id da propriedade específica, montando o link dinamicamente
+                card.querySelector(".ver-alertas").href = `relatorio.html?idPropriedade=${item.idPropriedade}`;
+                cardAlertas.appendChild(card);
+            });
+        }).catch(function (erro) {
+            console.log("Houve um erro ao exibir as propriedades: ", erro);
+            cardAlertas.innerHTML = "";
+            mensagemRelatorio.textContent = "Não foi possível carregar as propriedades. Tente novamente mais tarde.";
+        });
+    }
+
+    function exibirAlertasDaPropriedade(idUsuario, idPropriedade) {
+        var mensagemRelatorio = document.getElementById("mensagemRelatorio");
+        var detalheRelatorio = document.getElementById("detalheRelatorio");
+        var tabelaAlertas = document.getElementById("tabelaAlertas");
+        var linhasAlertas = document.getElementById("linhasAlertas");
+
+        mensagemRelatorio.textContent = "Carregando alertas...";
+        detalheRelatorio.hidden = true;
+        tabelaAlertas.hidden = true;
+        linhasAlertas.innerHTML = "";
+
+        // Essa URL é da API, os IDs fazem parte do caminho definido em propriedades.js.
+        // Ela retorna JSON. Já relatorio.html?idPropriedade=2 abre a página HTML.
+        return fetch(`/propriedades/usuario/${idUsuario}/${idPropriedade}/alertas`).then(function (resposta) {
+            if (resposta.ok) {
+                return resposta.json();
+            }
+            if (resposta.status == 404) {
+                throw new Error("Propriedade não encontrada para sua empresa. Volte às propriedades.");
+            }
+            if (resposta.status == 400) {
+                throw new Error("ID do usuário ou da propriedade inválido. Volte às propriedades.");
+            }
+            throw new Error("Não foi possível carregar os alertas. Tente novamente mais tarde.");
+        }).then(function (relatorio) {
+            document.getElementById("tituloRelatorio").textContent = relatorio.propriedade.filial;
+            document.getElementById("descricaoRelatorio").textContent = "Histórico de alertas da propriedade selecionada.";
+            document.getElementById("totalAlertas").textContent = relatorio.alertas.length;
+            detalheRelatorio.hidden = false;
+
+            if (relatorio.alertas.length == 0) {
+                mensagemRelatorio.textContent = "Nenhum alerta registrado para esta propriedade.";
+                return;
+            }
+
+            relatorio.alertas.forEach(function (alerta) {
+                var linha = document.createElement("tr");
+                linha.innerHTML = `
+                    <td class="data-alerta"></td>
+                    <td class="baia-alerta"></td>
+                    <td class="sensor-alerta"></td>
+                    <td class="umidade-alerta"></td>
+                    <td><span class="nivel-alerta"></span></td>
+                `;
+                var data = new Date(alerta.data_horario);
+                // Uma data inválida retorna NaN em getTime(). Só formatamos datas válidas.
+                if (alerta.data_horario && !Number.isNaN(data.getTime())) {
+                    linha.querySelector(".data-alerta").textContent = data.toLocaleString("pt-BR");
+                } else {
+                    linha.querySelector(".data-alerta").textContent = "Não informada";
+                }
+
+                linha.querySelector(".baia-alerta").textContent = alerta.idBaia;
+                linha.querySelector(".sensor-alerta").textContent = alerta.idSensor;
+
+                if (alerta.umidade == null) {
+                    linha.querySelector(".umidade-alerta").textContent = "Não informada";
+                } else {
+                    linha.querySelector(".umidade-alerta").textContent = alerta.umidade + "%";
+                }
+
+                var nivel = linha.querySelector(".nivel-alerta");
+                // classList.add adiciona a classe CSS que define a cor do nível de alerta.
+                if (Number(alerta.nivel_alerta) == 3) {
+                    nivel.textContent = "Crítico";
+                    nivel.classList.add("nivel-critico");
+                } else {
+                    nivel.textContent = "Moderado";
+                    nivel.classList.add("nivel-moderado");
+                }
+                linhasAlertas.appendChild(linha);
+            });
+
+            mensagemRelatorio.textContent = "";
+            tabelaAlertas.hidden = false;
+        }).catch(function (erro) {
+            console.log("Houve um erro ao exibir os alertas: ", erro);
+            detalheRelatorio.hidden = true;
+            // Uma falha de conexão no fetch gera TypeError. Nesse caso, mostramos
+            // uma mensagem amigável. Nos outros casos, usamos a mensagem definida acima.
+            if (erro instanceof TypeError) {
+                mensagemRelatorio.textContent = "Não foi possível carregar os alertas. Tente novamente mais tarde.";
+            } else {
+                mensagemRelatorio.textContent = erro.message;
+            }
+        });
+    }
 </script>
+
+</body>
+</html>

@@ -92,6 +92,10 @@ CREATE USER 'user_insert'@'localhost' IDENTIFIED BY 'urubu100';
 GRANT INSERT ON vititech.* TO 'user_insert'@'localhost';
 */
 
+CREATE USER 'user_insert'@'localhost' IDENTIFIED BY 'urubu100';
+
+GRANT INSERT ON vititech.* TO 'user_insert'@'localhost';
+
 -- INSERTS
 -- 1. INSERINDO EMPRESAS (Vinícolas)
 INSERT INTO empresa (razao_social, cnpj, cod_ativacao, telefone, email) VALUES
@@ -195,7 +199,71 @@ LIMIT 1;
 select * from medida;
 DESC medida;
 -- INSERT MEDIDA
-INSERT INTO medida (umidade, data_horario, nivel_alerta, fk_sensor) VALUES 
-(45.5, '2026-11-16 18:20:01', 1, 13),
-(62.0, '2026-11-15 18:20:01', 1, 17),
-(28.3, '2026-11-12 18:20:01', 2, 16);
+INSERT INTO medida (umidade, nivel_alerta, fk_sensor) VALUES 
+(45.5, 1, 1),
+(62.0, 1, 2),
+(28.3, 2, 1);
+
+-- SELECT RELATORIO ALERTAS DE TODAS AS BAIAS
+CREATE OR REPLACE VIEW vw_relatorio AS
+SELECT umidade,
+data_horario,
+nivel_alerta,
+idSensor,
+idBaia,
+idPropriedade
+FROM medida AS m
+JOIN sensor AS s ON fk_sensor = idSensor
+JOIN baia AS b ON fk_baia = idBaia
+JOIN propriedade p ON b.fk_propriedade = p.idPropriedade
+WHERE nivel_alerta > 1;
+
+SELECT * FROM vw_relatorio
+WHERE idPropriedade = 1;
+
+-- VIEW CARDS FILIAIS
+CREATE OR REPLACE VIEW vw_propriedades AS
+SELECT
+    p.idPropriedade,
+    p.filial,
+    p.fk_empresa,
+    COUNT(m.idMedida) AS alertas
+FROM propriedade AS p
+LEFT JOIN baia AS b
+    ON b.fk_propriedade = p.idPropriedade
+LEFT JOIN sensor AS s
+    ON s.fk_baia = b.idBaia
+LEFT JOIN medida AS m
+    ON m.fk_sensor = s.idSensor
+    AND m.nivel_alerta > 1
+GROUP BY
+    p.idPropriedade,
+    p.filial,
+    p.fk_empresa;
+
+-- TESTE DE SELECT DO MODEL
+SELECT
+      p.idPropriedade,
+      p.filial,
+      p.alertas
+    FROM vw_propriedades AS p
+    JOIN usuario AS u
+      ON u.fk_empresa = p.fk_empresa
+    WHERE u.idUsuario = 1
+    ORDER BY p.idPropriedade;
+    
+-- SELECT PROPRIEDADES POR USUARIO
+SELECT p.idPropriedade, p.filial
+    FROM propriedade AS p
+    JOIN usuario AS u ON u.fk_empresa = p.fk_empresa
+    WHERE u.idUsuario = 1
+      AND p.idPropriedade = 1;
+      
+-- SELECT DE ALERTAS POR PROPRIEDADE
+SELECT r.umidade, r.data_horario, r.nivel_alerta, r.idSensor, r.idBaia
+    FROM vw_relatorio AS r
+    JOIN propriedade AS p ON p.idPropriedade = r.idPropriedade
+    JOIN usuario AS u ON u.fk_empresa = p.fk_empresa
+    WHERE u.idUsuario = 1
+      AND r.idPropriedade = 1
+    ORDER BY r.data_horario DESC;
