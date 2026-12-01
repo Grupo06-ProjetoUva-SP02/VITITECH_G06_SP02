@@ -63,27 +63,78 @@
         </div>
 
         <div class="visao_geral">
-            <h2>Relatórios de alertas</h2>
-            <p class="text">Acompanhe os alertas de cada propriedade.</p>
+            <h2 id="tituloRelatorio">Relatórios de alertas</h2>
+            <p class="text" id="descricaoRelatorio">Acompanhe os alertas de cada propriedade.</p>
         </div>
 
+        <div id="navegacaoRelatorio" class="navegacao-relatorio" hidden>
+            <a href="relatorio.html">Voltar às propriedades</a>
+        </div>
         <p id="mensagemRelatorio" class="mensagem-relatorio" role="status">Carregando propriedades...</p>
         <div class="card" id="cardAlertas"></div>
+        <div id="detalheRelatorio" class="detalhe-relatorio" hidden>
+            <p>Total de alertas registrados: <b id="totalAlertas">0</b></p>
+            <div id="tabelaAlertas" class="tabela-alertas" hidden>
+                <table>
+                    <caption>Histórico de alertas da propriedade</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Data e hora</th>
+                            <th scope="col">Baia</th>
+                            <th scope="col">Sensor</th>
+                            <th scope="col">Umidade (%)</th>
+                            <th scope="col">Nível de alerta</th>
+                        </tr>
+                    </thead>
+                    <tbody id="linhasAlertas"></tbody>
+                </table>
+            </div>
+        </div>
     </div>
 
 <script>
     function exibirAlertas() {
         var idUsuario = Number(sessionStorage.ID_USUARIO);
+
+        // isSafeInteger verifica se o número é inteiro 
+        if (!Number.isSafeInteger(idUsuario) || idUsuario <= 0) {
+            window.location = "login.html"; //se o ID não for válido e positivo, volta pro login.
+            return;
+        }
+
+        // window.location.search é a parte da URL que começa com "?".
+        // Exemplo: para pegar a segunda propriedade, a URL fica relatorio.html?idPropriedade=2, com o location search contendo "?idPropriedade=2".
+        // URLSearchParams lê e organiza esses parâmetros para consultarmos seus valores.
+        var parametros = new URLSearchParams(window.location.search);
+
+        // get("idPropriedade") retorna o texto "2", ou null se o parâmetro não existir.
+        // Sem esse parâmetro, mostra os cards. Com ele, mostra o relatório.
+        var idPropriedade = parametros.get("idPropriedade");
+        if (idPropriedade === null) {
+            return exibirPropriedades(idUsuario);
+        }
+
+        // hidden = true esconde o elemento; hidden = false mostra o elemento.
+        document.getElementById("cardAlertas").hidden = true;
+        document.getElementById("navegacaoRelatorio").hidden = false;
+
+        // Como o valor veio da URL como texto, convertemos para número e validamos.
+        idPropriedade = Number(idPropriedade);
+        if (!Number.isSafeInteger(idPropriedade) || idPropriedade <= 0) {
+            document.getElementById("mensagemRelatorio").textContent = "ID da propriedade inválido. Volte às propriedades e selecione um card.";
+            return;
+        }
+
+        return exibirAlertasDaPropriedade(idUsuario, idPropriedade);
+    }
+
+    function exibirPropriedades(idUsuario) {
         var cardAlertas = document.getElementById("cardAlertas");
         var mensagemRelatorio = document.getElementById("mensagemRelatorio");
 
         cardAlertas.innerHTML = "";
+        // textContent coloca um texto dentro do elemento, sem interpretá-lo como HTML.
         mensagemRelatorio.textContent = "Carregando propriedades...";
-
-        if (!Number.isSafeInteger(idUsuario) || idUsuario <= 0) {
-            window.location = "login.html";
-            return;
-        }
 
         return fetch(`/propriedades/usuario/${idUsuario}`).then(function (resposta) {
             if (resposta.ok) {
@@ -102,21 +153,111 @@
             propriedades.forEach(function (item) {
                 var card = document.createElement("div");
                 card.className = "card-alerta";
-                card.id = `card_${item.idPropriedade}`;
-                card.dataset.idPropriedade = item.idPropriedade;
                 card.innerHTML = `
                     <p class="propriedade"><b></b></p>
                     <p class="status">Total de alertas registrados</p>
                     <p class="total-alertas"></p>
+                    <a class="ver-alertas">Ver alertas</a>
                 `;
-                card.querySelector(".propriedade b").textContent = item.filial;
-                card.querySelector(".total-alertas").textContent = item.alertas;
+                card.querySelector(".propriedade b").textContent = item.filial; // Define o texto dentro da tag b da propriedade como o nome da filiam
+                card.querySelector(".total-alertas").textContent = item.alertas; // Faz a mesma coisa, mas com a quantidade de alertas
+
+                // Define o conteúdo do ver alertas como um link (href), sendo o idPropriedade o id da propriedade específica, montando o link dinamicamente
+                card.querySelector(".ver-alertas").href = `relatorio.html?idPropriedade=${item.idPropriedade}`;
                 cardAlertas.appendChild(card);
             });
         }).catch(function (erro) {
             console.log("Houve um erro ao exibir as propriedades: ", erro);
             cardAlertas.innerHTML = "";
             mensagemRelatorio.textContent = "Não foi possível carregar as propriedades. Tente novamente mais tarde.";
+        });
+    }
+
+    function exibirAlertasDaPropriedade(idUsuario, idPropriedade) {
+        var mensagemRelatorio = document.getElementById("mensagemRelatorio");
+        var detalheRelatorio = document.getElementById("detalheRelatorio");
+        var tabelaAlertas = document.getElementById("tabelaAlertas");
+        var linhasAlertas = document.getElementById("linhasAlertas");
+
+        mensagemRelatorio.textContent = "Carregando alertas...";
+        detalheRelatorio.hidden = true;
+        tabelaAlertas.hidden = true;
+        linhasAlertas.innerHTML = "";
+
+        // Essa URL é da API, os IDs fazem parte do caminho definido em propriedades.js.
+        // Ela retorna JSON. Já relatorio.html?idPropriedade=2 abre a página HTML.
+        return fetch(`/propriedades/usuario/${idUsuario}/${idPropriedade}/alertas`).then(function (resposta) {
+            if (resposta.ok) {
+                return resposta.json();
+            }
+            if (resposta.status == 404) {
+                throw new Error("Propriedade não encontrada para sua empresa. Volte às propriedades.");
+            }
+            if (resposta.status == 400) {
+                throw new Error("ID do usuário ou da propriedade inválido. Volte às propriedades.");
+            }
+            throw new Error("Não foi possível carregar os alertas. Tente novamente mais tarde.");
+        }).then(function (relatorio) {
+            document.getElementById("tituloRelatorio").textContent = relatorio.propriedade.filial;
+            document.getElementById("descricaoRelatorio").textContent = "Histórico de alertas da propriedade selecionada.";
+            document.getElementById("totalAlertas").textContent = relatorio.alertas.length;
+            detalheRelatorio.hidden = false;
+
+            if (relatorio.alertas.length == 0) {
+                mensagemRelatorio.textContent = "Nenhum alerta registrado para esta propriedade.";
+                return;
+            }
+
+            relatorio.alertas.forEach(function (alerta) {
+                var linha = document.createElement("tr");
+                linha.innerHTML = `
+                    <td class="data-alerta"></td>
+                    <td class="baia-alerta"></td>
+                    <td class="sensor-alerta"></td>
+                    <td class="umidade-alerta"></td>
+                    <td><span class="nivel-alerta"></span></td>
+                `;
+                var data = new Date(alerta.data_horario);
+                // Uma data inválida retorna NaN em getTime(). Só formatamos datas válidas.
+                if (alerta.data_horario && !Number.isNaN(data.getTime())) {
+                    linha.querySelector(".data-alerta").textContent = data.toLocaleString("pt-BR");
+                } else {
+                    linha.querySelector(".data-alerta").textContent = "Não informada";
+                }
+
+                linha.querySelector(".baia-alerta").textContent = alerta.idBaia;
+                linha.querySelector(".sensor-alerta").textContent = alerta.idSensor;
+
+                if (alerta.umidade == null) {
+                    linha.querySelector(".umidade-alerta").textContent = "Não informada";
+                } else {
+                    linha.querySelector(".umidade-alerta").textContent = alerta.umidade + "%";
+                }
+
+                var nivel = linha.querySelector(".nivel-alerta");
+                // classList.add adiciona a classe CSS que define a cor do nível de alerta.
+                if (Number(alerta.nivel_alerta) == 3) {
+                    nivel.textContent = "Crítico";
+                    nivel.classList.add("nivel-critico");
+                } else {
+                    nivel.textContent = "Moderado";
+                    nivel.classList.add("nivel-moderado");
+                }
+                linhasAlertas.appendChild(linha);
+            });
+
+            mensagemRelatorio.textContent = "";
+            tabelaAlertas.hidden = false;
+        }).catch(function (erro) {
+            console.log("Houve um erro ao exibir os alertas: ", erro);
+            detalheRelatorio.hidden = true;
+            // Uma falha de conexão no fetch gera TypeError. Nesse caso, mostramos
+            // uma mensagem amigável. Nos outros casos, usamos a mensagem definida acima.
+            if (erro instanceof TypeError) {
+                mensagemRelatorio.textContent = "Não foi possível carregar os alertas. Tente novamente mais tarde.";
+            } else {
+                mensagemRelatorio.textContent = erro.message;
+            }
         });
     }
 </script>

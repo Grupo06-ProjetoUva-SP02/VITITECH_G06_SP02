@@ -170,6 +170,79 @@ body {
     padding: 10px;
 }
 
+.card[hidden] {
+    display: none;
+}
+
+.card .ver-alertas {
+    margin: auto 20px 20px;
+    background-color: #964f9c;
+    color: white;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.card .ver-alertas:hover,
+.card .ver-alertas:focus-visible {
+    background-color: #773e7c;
+}
+
+.navegacao-relatorio,
+.detalhe-relatorio {
+    margin: 25px 30px 30px 250px;
+    color: #2B1F5B;
+}
+
+.navegacao-relatorio a {
+    color: #773e7c;
+}
+
+.tabela-alertas {
+    margin-top: 20px;
+    overflow-x: auto;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.tabela-alertas table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabela-alertas caption {
+    padding: 16px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.tabela-alertas th,
+.tabela-alertas td {
+    padding: 16px;
+    border-bottom: 1px solid #eee8f1;
+    white-space: nowrap;
+}
+
+.tabela-alertas th {
+    background-color: #eee5f1;
+}
+
+.nivel-alerta {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.nivel-moderado {
+    background-color: #FEF3D7;
+    color: #795b13;
+}
+
+.nivel-critico {
+    background-color: #fbe3e8;
+    color: #a52b41;
+}
+
 .card .propriedade {
     display: flex;
     align-self: flex-start;
