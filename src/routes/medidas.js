@@ -1,14 +1,8 @@
-var express = require("express");
-var router = express.Router();
+// var express = require("express");
+// var router = express.Router();
 
-var medidaController = require("../controllers/medidaController");
+// var medidaController = require("../controllers/medidaController");
 
-router.get("/ultimas/:idBaia", function (req, res) {
-    medidaController.buscarUltimasMedidas(req, res);
-});
 
-router.get("/tempo-real/:idBaia", function (req, res) {
-    medidaController.buscarMedidasEmTempoReal(req, res);
-})
 
-module.exports = router;
+// module.exports = router;
