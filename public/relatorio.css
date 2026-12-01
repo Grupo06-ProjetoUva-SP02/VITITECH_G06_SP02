@@ -1,0 +1,376 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F6F7FC;
+}
+
+/* menu esquerdo*/
+
+.header-left {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 212px;
+    height: 100vh;
+    padding: 28px 16px 20px 16px;
+    background-color: #964f9c;
+    z-index: 100;
+}
+
+.header-left .title {
+    display: flex;
+    gap: 10px;
+    width: 182px;
+    margin-bottom: 64px;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-left .title h1 {
+    font-size: 20px;
+    color: white;
+    text-transform: uppercase;
+}
+
+.header-left img {
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+    margin-right: 15px;
+}
+
+.header-left .title img {
+    width: 36px;
+    height: 36px;
+    margin-right: 0;
+}
+
+.perfil .container_perfil {
+    display: flex;
+    justify-content: center;
+}
+
+.perfil img {
+    display: flex;
+    width: 60px;
+    height: 100px;
+}
+
+.perfil h3 {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+    color: white
+}
+
+.btn-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.btn-nav a {
+    font-size: 14px;
+    display: block;
+    padding: 14px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.btn-nav a:hover,
+.btn-nav a.ativo {
+    background-color: #ab6fb1;
+}
+
+.btn-logout a {
+    text-decoration: none;
+    color: white;
+}
+
+.btn-logout {
+    position: absolute;
+    bottom: 20px;
+    left: 16px;
+    right: 16px;
+    color: white;
+    cursor: pointer;
+
+    
+    display: flex;
+    align-items: center;
+    
+    margin-left: 21px;
+}
+
+.btn-logout h3 {
+    font-size: 14px;
+    font-weight: normal;
+}
+
+/* --------- Visão Geral --------- */
+
+.visao_geral h2 {
+    display: flex;
+    align-self: flex-start;
+    margin-left: 250px;
+    margin-top: 30px;
+    color: #1F124B;
+    font-size: 220%;
+}
+
+.visao_geral .text {
+    display: flex;
+    align-self: flex-start;
+    margin-left: 250px;
+    margin-top: 5px;
+    color: #716693;
+    font-size: 120%;
+}
+
+.card {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 30px 30px 30px 250px;
+    gap: 20px;
+}
+
+.mensagem-relatorio {
+    margin: 30px 30px 0 250px;
+    color: #716693;
+}
+
+.card .card-alerta {
+    display: flex;
+    flex-direction: column;
+    width: 280px;
+    max-width: 100%;
+    background-color: white;
+    border-radius: 10px;
+    border-top: 2px solid #964f9c;
+}
+
+.card .total-alertas {
+    margin: 15px 20px 20px;
+    font-size: 32px;
+    font-weight: bold;
+    color: #2B1F5B;
+}
+
+
+.card a {
+    text-decoration: none;
+    color: black;
+    padding: 10px;
+}
+
+.card[hidden] {
+    display: none;
+}
+
+.card .ver-alertas {
+    margin: auto 20px 20px;
+    background-color: #964f9c;
+    color: white;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.card .ver-alertas:hover,
+.card .ver-alertas:focus-visible {
+    background-color: #773e7c;
+}
+
+.navegacao-relatorio,
+.detalhe-relatorio {
+    margin: 25px 30px 30px 250px;
+    color: #2B1F5B;
+}
+
+.navegacao-relatorio a {
+    color: #773e7c;
+}
+
+.tabela-alertas {
+    margin-top: 20px;
+    overflow-x: auto;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.tabela-alertas table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabela-alertas caption {
+    padding: 16px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.tabela-alertas th,
+.tabela-alertas td {
+    padding: 16px;
+    border-bottom: 1px solid #eee8f1;
+    white-space: nowrap;
+}
+
+.tabela-alertas th {
+    background-color: #eee5f1;
+}
+
+.nivel-alerta {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.nivel-moderado {
+    background-color: #FEF3D7;
+    color: #795b13;
+}
+
+.nivel-critico {
+    background-color: #fbe3e8;
+    color: #a52b41;
+}
+
+.card .propriedade {
+    display: flex;
+    align-self: flex-start;
+    color:#2B1F5B;
+    padding: 20px;
+
+}
+
+.card .status {
+    display: flex;
+    align-self: flex-start;
+    color: #aba6b9;
+    margin-left: 20px;
+}
+
+.card .critico {
+    display: flex;
+    flex-direction: column;
+    width: 20vw;
+    height: 27vh;
+    align-items: center;
+    background-color: white;
+    border-radius: 10px;
+    border-top: 2px solid;
+    border-color: #D47683;
+
+}
+
+
+.card .critico span {
+    display: flex;
+    align-self: flex-start;
+    color:#e25658;
+    margin-left: 20px;
+    margin-bottom: 30px;
+}
+
+.card .bnt_critico img {
+    display: flex;
+    height: 4vh;
+}
+
+.card .bnt_critico h3 {
+    display: flex;
+    width: 17vw;
+    align-items: center;
+    background-color: #E67386;
+    color: white;
+    border-radius: 10px;
+    padding: 3px;
+    font-size: 70%;
+
+}
+
+
+.card .monitoramento {
+    display: flex;
+    flex-direction: column;
+    width: 20vw;
+    height: 27vh;
+    align-items: center;
+    background-color: white;
+    border-radius: 10px;
+    border-top: 2px solid;
+    border-color: #EBD074;
+
+}
+
+.card .monitoramento span {
+    display: flex;
+    align-self: flex-start;
+    color: #e1c079;
+    margin-left: 20px;
+    margin-bottom: 30px;
+}
+
+
+.card .bnt_monitorar img{ 
+    display: flex;
+    height: 4vh;
+}
+
+.card .bnt_monitorar h3 {
+    display: flex;
+    width: 17vw;
+    align-items: center;
+    background-color: #FEF3D7;
+    color: #D3B259;
+    border-radius: 10px;
+    padding: 3px;
+    font-size: 70%;
+}
+
+
+.card .ideal {
+    display: flex;
+    flex-direction: column;
+    width: 20vw;
+    height: 27vh;
+    align-items: center;
+    background-color: white;
+    border-radius: 10px;
+    border-top: 2px solid;
+    border-color: #5ABC80;
+}
+
+
+
+.card .ideal span {
+    display: flex;
+    align-self: flex-start;
+    color: #57b47c;
+    margin-left: 20px;
+    margin-bottom: 30px;
+}
+
+.card .btn_ideal img {
+    display: flex;
+    height: 4vh;
+}
+
+.card .btn_ideal h3 {
+    display: flex;
+    width: 17vw;
+    align-items: center;
+    background-color: #9cd7b4;
+    color: #39844E;
+    border-radius: 10px; 
+    padding: 3px;
+    font-size: 70%;
+}
