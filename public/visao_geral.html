@@ -10,7 +10,7 @@
     <title>Perfil Vititech</title>
 </head>
 
-<body>
+<body onload="obterDadosGrafico(1, 1)">
 
     <div class="janela">
 
@@ -66,38 +66,8 @@
             <h2>Visão Geral das Propriedades</h2>
             <p class="text">Acompanhe os status de cada propriedade monitorada pelo sistema.</p>
         </div>
-        
-        <div class="card">
-            
 
-            <div class="critico">
-                <p class="propriedade"><b>Finca Adriana</b></p>
-                <p class="status">Status</p>
-                <span>Stress Hídrico Elevado</span>
-                <div class="bnt_critico">
-                    <a href="vermelha1.html"><h3> <img src="assets/img/atencao.png" alt=""> ESTADO CRÍTICO </h3></a>
-                </div>
-            </div>
-
-
-            <div class="monitoramento">
-                <p class="propriedade"><b>Finca Angélica</b></p>
-                <p class="status">Status</p>
-                <span>Possível Risco Hídrico</span>
-                <div class="bnt_monitorar">
-                    <a href="pagina_user.html"><h3> <img src="assets/img/relogio-de-ponto.png" alt=""> MONITORAMENTO </h3></a>
-                </div>
-            </div>
-
-
-            <div class="ideal">
-                <p class="propriedade"><b>Finca Nicasia</b></p>
-                <p class="status">Status</p>
-                <span>Umidade Ideal</span>
-                <div class="btn_ideal">
-                    <a href="pagina_user.html"><h3> <img src="assets/img/verificar.png" alt=""> NORMAL </h3></a>
-                </div>
-            </div>
+        <div id="cardsPropriedades" class="card">
 
         </div>
 
@@ -106,4 +76,125 @@
 
 
 </body>
+
 </html>
+<script>
+    var listaPropriedades = [];
+    var totalBuscas = 0;
+
+    let proximaAtualizacao;
+
+    window.onload = function () {
+        let idUsuario = sessionStorage.getItem('ID_USUARIO') || 1;
+        let idsPropriedades = [1, 2, 3]; // Confira no MySQL Workbench se os IDs são esses mesmos
+
+        listaPropriedades = [];
+        totalBuscas = idsPropriedades.length;
+
+        for (let i = 0; i < idsPropriedades.length; i++) {
+            obterDadosGrafico(idUsuario, idsPropriedades[i]);
+        }
+    }
+
+    function obterDadosGrafico(idUsuario, idPropriedade) {
+        fetch(`/propriedades/usuario/${idUsuario}/${idPropriedade}/alertas`, { cache: 'no-store' })
+            .then(function (response) {
+                if (response.ok) {
+                    response.json().then(function (resposta) {
+                        console.log(`Dados recebidos:`, resposta);
+                        plotarGrafico(resposta);
+                    });
+                } else {
+                    console.warn(`Propriedade ${idPropriedade} não encontrada para o usuário ${idUsuario} (Status ${response.status})`);
+                    // Reduz o total esperado para não travar a renderização das propriedades que existem
+                    totalBuscas--;
+                    if (listaPropriedades.length > 0 && listaPropriedades.length == totalBuscas) {
+                        plotarGrafico(null);
+                    }
+                }
+            })
+            .catch(function (error) {
+                console.error(`Erro na obtenção dos dados p/ Kpi: ${error.message}`);
+                totalBuscas--;
+            });
+    }
+
+    function plotarGrafico(resposta) {
+        if (resposta != null) {
+            listaPropriedades.push({
+                filial: resposta.propriedade.filial,
+                qtdAlertas: resposta.alertas.length
+            });
+        }
+
+        // Só ordena e desenha na tela quando todas as buscas válidas terminarem
+        if (listaPropriedades.length == totalBuscas && totalBuscas > 0) {
+
+            // Ordena do MAIOR número de alertas para o MENOR
+            listaPropriedades.sort(function (a, b) {
+                return b.qtdAlertas - a.qtdAlertas;
+            });
+
+            cardsPropriedades.innerHTML = "";
+
+            for (let i = 0; i < listaPropriedades.length; i++) {
+                let registro = listaPropriedades[i];
+                let nomeFilial = registro.filial;
+                let qtdAlertas = registro.qtdAlertas;
+
+                let classeCard = "";
+                let textoStatus = "";
+                let classeBotao = "";
+                let textoBotao = "";
+                let icone = "";
+                let link = "pagina_user.html";
+
+                if (qtdAlertas >= 10) {
+                    classeCard = "critico";
+                    textoStatus = `Stress Hídrico Elevado (${qtdAlertas} alertas)`;
+                    classeBotao = "bnt_critico";
+                    textoBotao = "ESTADO CRÍTICO";
+                    icone = "assets/img/atencao.png";
+                    link = "vermelha3.html";
+                } else if (qtdAlertas >= 5) {
+                    classeCard = "monitoramento";
+                    textoStatus = `Possível Risco Hídrico (${qtdAlertas} alertas)`;
+                    classeBotao = "bnt_monitorar";
+                    textoBotao = "MONITORAMENTO";
+                    icone = "assets/img/relogio-de-ponto.png";
+                    link = "vermelha1.html";
+
+                } else if (qtdAlertas <= 3) {
+                    classeCard = "ideal";
+                    textoStatus = `Umidade Ideal (${qtdAlertas} alertas)`;
+                    classeBotao = "btn_ideal";
+                    textoBotao = "NORMAL";
+                    icone = "assets/img/verificar.png";
+                    link = "vermelha1.html";
+
+                } else {
+                    classeCard = "monitoramento";
+                    textoStatus = `Atenção Moderada (${qtdAlertas} alertas)`;
+                    classeBotao = "bnt_monitorar";
+                    textoBotao = "MONITORAMENTO";
+                    icone = "assets/img/relogio-de-ponto.png";
+                    link = "vermelha1.html";
+
+                }
+
+                cardsPropriedades.innerHTML += `
+                    <div class="${classeCard}">
+                        <p class="propriedade"><b>${nomeFilial}</b></p>
+                        <p class="status">Status</p>
+                        <span>${textoStatus}</span>
+                        <div class="${classeBotao}">
+                            <a href="${link}">
+                                <h3><img src="${icone}" alt=""> ${textoBotao}</h3>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+    }
+</script>
