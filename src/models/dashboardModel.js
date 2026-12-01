@@ -37,7 +37,6 @@ function KpiAlerta(idEmpresaVincular) {
     return database.executar(instrucaoSql);
 }
 
-<<<<<<< HEAD
 function KpiUmidade(idEmpresaVincular) {
     console.log("ACESSEI O AVISO  MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function listar()");
 
@@ -53,16 +52,6 @@ function KpiUmidade(idEmpresaVincular) {
         ON b.fk_propriedade = p.idPropriedade
     WHERE fk_empresa = ${idEmpresaVincular}
     ORDER BY m.data_horario DESC, m.idMedida DESC
-=======
-function kpiUmidade(fkSensor) {
-    console.log("ACESSEI O AVISO  MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function listar()");
-
-    var instrucaoSql = `
-    SELECT umidade AS 'Umidade Atual'
-    FROM medida
-    WHERE fkSensor = ${fkSensor}
-    ORDER BY umidade DESC
->>>>>>> f1b0b0a39998ef423d1e58d8dc75f8709d5bee19
     LIMIT 1;
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
@@ -72,9 +61,5 @@ function kpiUmidade(fkSensor) {
 module.exports = {
     incidenciaMaiorMenor,
     KpiAlerta,
-<<<<<<< HEAD
     KpiUmidade
-=======
-    kpiUmidade
->>>>>>> f1b0b0a39998ef423d1e58d8dc75f8709d5bee19
 }
