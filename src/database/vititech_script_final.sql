@@ -1,5 +1,4 @@
 CREATE DATABASE vititech;
-
 USE vititech;
 
 CREATE TABLE empresa (
@@ -92,9 +91,6 @@ CREATE USER 'user_insert'@'localhost' IDENTIFIED BY 'urubu100';
 GRANT INSERT ON vititech.* TO 'user_insert'@'localhost';
 */
 
-CREATE USER 'user_insert'@'localhost' IDENTIFIED BY 'urubu100';
-
-GRANT INSERT ON vititech.* TO 'user_insert'@'localhost';
 
 -- INSERTS
 -- 1. INSERINDO EMPRESAS (Vinícolas)
@@ -156,7 +152,7 @@ SELECT * FROM sensor;
 SELECT * FROM medida;
 
 -- LIMPAR MEDIDA
-TRUNCATE medida;
+-- TRUNCATE medida;
 
 -- SELECT DA MEDIDA COM O MINIMO, MAXIMO E TIPO DE UVA
 -- MAXIMO E MINIMO POR DIA
@@ -267,3 +263,70 @@ SELECT r.umidade, r.data_horario, r.nivel_alerta, r.idSensor, r.idBaia
     WHERE u.idUsuario = 1
       AND r.idPropriedade = 1
     ORDER BY r.data_horario DESC;
+
+
+CREATE VIEW vw_kpi_alerta AS
+SELECT
+    e.idEmpresa,
+    e.razao_social,
+
+    COUNT(
+        CASE
+            WHEN DATE(m.data_horario) = CURDATE()
+            AND m.nivel_alerta >= 2
+            THEN m.idMedida
+        END
+    ) AS alertas_hoje,
+
+    COUNT(
+        CASE
+            WHEN DATE(m.data_horario) = CURDATE() - INTERVAL 1 DAY
+            AND m.nivel_alerta >= 2
+            THEN m.idMedida
+        END
+    ) AS alertas_ontem,
+
+    COUNT(
+        CASE
+            WHEN DATE(m.data_horario) = CURDATE()
+            AND m.nivel_alerta >= 2
+            THEN m.idMedida
+        END
+    ) -
+    COUNT(
+        CASE
+            WHEN DATE(m.data_horario) = CURDATE() - INTERVAL 1 DAY
+            AND m.nivel_alerta >= 2
+            THEN m.idMedida
+        END
+    ) AS diferenca_alertas
+
+FROM empresa AS e
+
+LEFT JOIN propriedade AS p
+    ON p.fk_empresa = e.idEmpresa
+
+LEFT JOIN baia AS b
+    ON b.fk_propriedade = p.idPropriedade
+
+LEFT JOIN sensor AS s
+    ON s.fk_baia = b.idBaia
+
+LEFT JOIN medida AS m
+
+    ON m.fk_sensor = s.idSensor
+    
+GROUP BY e.idEmpresa, e.razao_social;
+
+SELECT 
+    m.umidade AS umidade_atual
+    FROM medida AS m
+    JOIN sensor AS s 
+    ON m.fk_sensor = s.idSensor
+    JOIN baia AS b 
+        ON s.fk_baia = b.idBaia
+    JOIN propriedade AS p 
+        ON b.fk_propriedade = p.idPropriedade
+    WHERE fk_empresa = 1
+    ORDER BY m.data_horario DESC, m.idMedida DESC
+    LIMIT 1;
