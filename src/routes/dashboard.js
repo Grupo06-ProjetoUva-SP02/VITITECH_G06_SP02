@@ -9,8 +9,16 @@ router.get("/incidenciaMaiorMenor", function (req, res) {
     dashboardController.incidenciaMaiorMenor(req, res);
 })
 
-router.get("/kpiAlerta/:idEmpresaVincular", function (req, res) {
+router.get("/KpiAlerta/:idEmpresaVincular", function (req, res) {
     dashboardController.KpiAlerta(req, res);
+})
+
+router.get("/ultimas/:idBaia", function (req, res) {
+    dashboardController.buscarUltimasMedidas(req, res);
+});
+
+router.get("/tempo-real/:idBaia", function (req, res) {
+    dashboardController.buscarMedidasEmTempoReal(req, res);
 })
 
 router.get("/kpiUmidade/:idEmpresaVincular", function (req, res) {

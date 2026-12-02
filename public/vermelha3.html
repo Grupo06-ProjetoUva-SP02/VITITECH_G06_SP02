@@ -290,7 +290,7 @@
         }
     }
 
-    function atualizarGrafico(idAquario, dados, myChart) { // nao falamos o nome do monstro
+    function atualizarGrafico(idAquario, dados, myChart) { 
 
         fetch(`/medidas/tempo-real/${idAquario}`, { cache: 'no-store' }).then(function (response) {
             if (response.ok) {
