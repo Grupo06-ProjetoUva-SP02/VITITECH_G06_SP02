@@ -167,7 +167,8 @@ SELECT
         WHEN 6 THEN 'Domingo'
     END AS dia_semana,
     MIN(umidade) AS umidade_minima,
-    MAX(umidade) AS umidade_maxima
+    MAX(umidade) AS umidade_maxima,
+	DATE_FORMAT(MAX(data_horario), '%H:%i') AS horario_leitura
 FROM medida
 WHERE data_horario >= CURDATE() - INTERVAL 7 DAY
 GROUP BY WEEKDAY(data_horario), dia_semana
@@ -196,9 +197,7 @@ select * from medida;
 DESC medida;
 -- INSERT MEDIDA
 INSERT INTO medida (umidade, nivel_alerta, fk_sensor) VALUES 
-(45.5, 1, 1),
-(62.0, 1, 2),
-(28.3, 2, 1);
+(65.5, 1, 1);
 
 -- SELECT RELATORIO ALERTAS DE TODAS AS BAIAS
 CREATE OR REPLACE VIEW vw_relatorio AS

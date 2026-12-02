@@ -348,13 +348,15 @@
 
             let umidade_max = [];
             let umidade_min = [];
+            let hora_leitura = [];
 
             for (i = 0; i < resposta.length; i++) { // da os dados de plotagem 
                 var registro = resposta[i];
                 labels.push(registro.dia_semana); // pega do banco e plota com as semanas 
                 umidade_max.push(registro.umidade_maxima);
                 umidade_min.push(registro.umidade_minima);
-                console.log("oi: ", umidade_min)
+                hora_leitura.push(registro.horario_leitura);
+                console.log("oi: ", registro)
             }
 
             dados.datasets.push(
