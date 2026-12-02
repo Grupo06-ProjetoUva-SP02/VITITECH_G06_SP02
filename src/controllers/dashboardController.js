@@ -38,10 +38,11 @@ function KpiAlerta(req, res) {
 
 }
 
+
 function buscarUltimasMedidas(req, res) {
-
+    
     // const limite_linhas = 7;
-
+    
     var idBaia = req.params.idBaia;
 
     console.log(`Recuperando as ultimas  medidas`);
@@ -58,7 +59,6 @@ function buscarUltimasMedidas(req, res) {
         res.status(500).json(erro.sqlMessage);
     });
 }
-
 
 function buscarMedidasEmTempoReal(req, res) {
 
@@ -79,9 +79,40 @@ function buscarMedidasEmTempoReal(req, res) {
     });
 }
 
+function KpiUmidade(req, res) {
+    var idEmpresaVincular = req.params.idEmpresaVincular;
+
+    console.log(idEmpresaVincular);
+
+    if (idEmpresaVincular == undefined) {
+
+        return res.status(400).send("idEmpresaVincular está undefined!");
+    } else {
+
+        dashboardModel.KpiUmidade(idEmpresaVincular)
+            .then(
+                function (resultado) {
+                    res.json(resultado);
+                }
+            ).catch(
+                function (erro) {
+                    console.log(erro);
+                    console.log(
+                        "\nHouve um erro ao tentar enviar os dados para a KPI_UMIDADE! Erro: ",
+                        erro.sqlMessage
+                    );
+                    res.status(500).json(erro.sqlMessage);
+                }
+            );
+
+    }
+
+}
+
 module.exports = {
     incidenciaMaiorMenor,
     KpiAlerta,
     buscarUltimasMedidas,
-    buscarMedidasEmTempoReal
+    buscarMedidasEmTempoReal,
+    KpiUmidade
 };

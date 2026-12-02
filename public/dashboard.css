@@ -249,12 +249,23 @@ body {
     flex-direction: column;
     background-color: #5e1f6b;
     border: 1px solid #8d4899;
-    color: #e6dee8;
+
+}
+
+.kpi.estadoKpi.kpi-status-bom {
+    background-color: #31da78;
+}
+.kpi.estadoKpi.kpi-status-atencao {
+    background-color: #ffd633;
+    color: #272727;
+}
+.kpi.estadoKpi.kpi-status-ruim {
+    background-color: #e5484d;
 }
 
 .imgKpi {
     display: flex;
-    height: 7vh;
+    height: 6vh;
 }
 
 .title_grafico {

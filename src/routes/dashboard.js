@@ -21,4 +21,8 @@ router.get("/tempo-real/:idBaia", function (req, res) {
     dashboardController.buscarMedidasEmTempoReal(req, res);
 })
 
+router.get("/kpiUmidade/:idEmpresaVincular", function (req, res) {
+    dashboardController.KpiUmidade(req, res);
+})
+
 module.exports = router;
