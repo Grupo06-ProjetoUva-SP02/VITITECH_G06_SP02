@@ -36,12 +36,12 @@
             <img src="../../assets/img/visao_geral.svg" alt="" />Visão Geral
           </a>
 
-          <a href="/src/relatorio/relatorio.html">
+          <a href="/relatorio.html">
             <img src="../../assets/img/relatorio.svg" alt="" />Relatórios
           </a>
 
           <div class="btn-layout">
-            <a href="../login/login.html" onclick="limparSessao()">
+            <a href="../login.html" onclick="limparSessao()">
               <img src="../../assets/img/icone_sair.svg" alt="" />Sair
             </a>
           </div>
@@ -122,26 +122,29 @@
 
         <div class="kpis">
           <div class="kpi estadoKpi">
-            <div class="imgKpi">
-              <img src="assets/img/aguinha2.png" alt="Ícone de umidade" />
+            <div>
+              <img class="imgKpi" src="assets/img/aguinha2.png" alt="Ícone de umidade" />
             </div>
-            <h3 style="color: #3a3737" class="umidadeKpi">Umidade Atual</h3>
-            <h1 id="kpi_umidade"></h1>
-            <h3 class="text" id="faixa_umidade"></h3>
+            <div class="info-kpi">
+                <p>Umidade Atual</p>
+                <h1 id="kpi_umidade"></h1>
+                <div class="cointainer-desc">
+                    <p class="text" id="faixa_umidade"></p>
+                </div>
+            </div>
           </div>
 
           <div class="kpi">
-            <div class="imgKpi">
-              <img src="assets/img/alerta_kpi.png" alt="Ícone de alerta" />
+            <div>
+              <img class="imgKpi" src="assets/img/alerta_kpi.png" alt="Ícone de alerta" />
             </div>
-            <div class="container2">
+            <div class="info-kpi">
               <p>Alertas de hoje</p>
               <h1 id="kpi_alerta"></h1>
               <p
                 style="color: rgb(98, 98, 98)"
                 class="text"
-                id="comparacaoAlerta"
-              ></p>
+                id="comparacaoAlerta"></p>
             </div>
           </div>
         </div>
@@ -240,11 +243,24 @@
 
                     if(resposta[0].umidade_atual >= 40 && resposta[0].umidade_atual <= 70) {
                         faixa_umidade.textContent = `A faixa de umidade está no ideal`;
+                        faixa_umidade.style.backgroundColor = "#228846";
+                        faixa_umidade.style.color = "white"; 
+                        faixa_umidade.style.padding = "10px";
+                        faixa_umidade.style.borderRadius = "10px";
                     } 
                     else if ((resposta[0].umidade_atual >= 35 && resposta[0].umidade_atual < 40) || (resposta[0].umidade_atual > 70 && resposta[0].umidade_atual <= 75)) {
-                        faixa_umidade.textContent = `A faixa de umidade está em ATENÇÃO`;
+                        faixa_umidade.textContent = `A faixa de umidade está em atenção`;
+                        faixa_umidade.style.backgroundColor = "#F4C624";
+                        faixa_umidade.style.color = "white"; 
+                        faixa_umidade.style.padding = "10px";
+                        faixa_umidade.style.borderRadius = "10px";
                     } else {
-                        faixa_umidade.textContent = `A faixa de umidade está RUIM`;
+                        faixa_umidade.textContent = `A faixa de umidade está ruim`;
+                        faixa_umidade.style.backgroundColor = "#971625";
+                        faixa_umidade.style.backgroundColor = "#";
+                        faixa_umidade.style.color = "white"; 
+                        faixa_umidade.style.padding = "10px";
+                        faixa_umidade.style.borderRadius = "10px";
                     }
 
                 });
@@ -338,6 +354,7 @@
                 labels.push(registro.dia_semana); // pega do banco e plota com as semanas 
                 umidade_max.push(registro.umidade_maxima);
                 umidade_min.push(registro.umidade_minima);
+                console.log("oi: ", umidade_min)
             }
 
             dados.datasets.push(

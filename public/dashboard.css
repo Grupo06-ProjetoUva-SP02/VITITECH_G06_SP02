@@ -242,30 +242,43 @@ body {
     border-radius: 15px;
     padding: 10px;
     background-color: #f7ecfd;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    height: 150px;
 }
 
 .kpi.estadoKpi{
-    display: flex;
-    flex-direction: column;
     background-color: #5e1f6b;
     border: 1px solid #8d4899;
 
 }
 
 .kpi.estadoKpi.kpi-status-bom {
-    background-color: #31da78;
+    background-color: #19A94D;
 }
 .kpi.estadoKpi.kpi-status-atencao {
-    background-color: #ffd633;
+    background-color: #FDDC4F;
     color: #272727;
 }
 .kpi.estadoKpi.kpi-status-ruim {
-    background-color: #e5484d;
+    background-color: #bb2635;
 }
 
+.info-kpi {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100px;
+    gap: 10px;
+}
+.estadoKpi.info-kpi{
+    color: white;
+}
 .imgKpi {
     display: flex;
-    height: 6vh;
+    height: 50px;
+    
 }
 
 .title_grafico {
