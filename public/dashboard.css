@@ -46,7 +46,7 @@ body {
     margin-right: 0;
 }
 
-.header-right{
+.header-right {
     display: flex;
     flex-direction: column;
     width: 90%;
@@ -81,10 +81,10 @@ body {
     color: white;
     cursor: pointer;
 
-    
+
     display: flex;
     align-items: center;
-    
+
     margin-left: 21px;
 }
 
@@ -95,7 +95,7 @@ body {
 
 /* MENU HAMBURGER */
 /*botão icon*/
-#btn-menu { 
+#btn-menu {
     position: fixed;
     top: 15px;
     left: 15px;
@@ -105,24 +105,26 @@ body {
     border: none;
     color: #ffffff;
     cursor: pointer;
-} 
+}
 
 /*aba menu*/
 #menu-lateral {
     position: fixed;
-    top: 0; /* posicionando */
+    top: 0;
+    /* posicionando */
     left: 0;
     height: 100vh;
     width: 60px;
     overflow: hidden;
     background-color: #964f9c;
-    transition: width 0.3s ease; /* animação */
+    transition: width 0.3s ease;
+    /* animação */
     padding-top: 70px;
     z-index: 50;
 }
 
 #menu-lateral.aberto {
-    width: 250px; 
+    width: 250px;
 }
 
 #menu-lateral a {
@@ -130,7 +132,8 @@ body {
     color: white;
     padding: 15px 20px;
     text-decoration: none;
-    white-space: nowrap; /* sumir com o texto */
+    white-space: nowrap;
+    /* sumir com o texto */
 }
 
 #menu-lateral .title {
@@ -214,8 +217,10 @@ body {
     font-weight: bold;
     color: #333;
 }
+
 /* o first-of-type ele pega a primeira div dentro do pai*/
-.card:first-of-type .container { /**/
+.card:first-of-type .container {
+    /**/
     background-color: #8d4899;
 }
 
@@ -230,13 +235,13 @@ body {
     width: 100%;
 }
 
-.kpis{
+.kpis {
     display: flex;
     margin-bottom: 10px;
     gap: 20px;
 }
 
-.kpi{
+.kpi {
     width: 100%;
     border: 2px solid #d5baeb;
     border-radius: 15px;
@@ -248,7 +253,7 @@ body {
     height: 150px;
 }
 
-.kpi.estadoKpi{
+.kpi.estadoKpi {
     background-color: #5e1f6b;
     border: 1px solid #8d4899;
 
@@ -257,10 +262,12 @@ body {
 .kpi.estadoKpi.kpi-status-bom {
     background-color: #19A94D;
 }
+
 .kpi.estadoKpi.kpi-status-atencao {
     background-color: #FDDC4F;
     color: #272727;
 }
+
 .kpi.estadoKpi.kpi-status-ruim {
     background-color: #bb2635;
 }
@@ -271,14 +278,21 @@ body {
     width: 100%;
     height: 100px;
     gap: 10px;
+   
 }
-.estadoKpi.info-kpi{
-    color: white;
+
+.kpi-texto-branco {
+    color: white !important;
 }
+
 .imgKpi {
     display: flex;
     height: 50px;
-    
+
+}
+
+.img-branco {
+    filter: invert(100%)
 }
 
 .title_grafico {
@@ -295,10 +309,10 @@ body {
     color: white;
     cursor: pointer;
 
-    
+
     display: flex;
     align-items: center;
-    
+
     margin-left: 21px;
 }
 
@@ -317,11 +331,11 @@ body {
     margin: 10px
 }
 
-.botaoVoltar{
+.botaoVoltar {
     display: flex;
-    align-items: center; 
-    gap: 10px; 
-    text-decoration: none; 
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
     color: #571f6c;
     color: #581f6c7c;
 }
@@ -342,7 +356,7 @@ body {
     padding: 6px 12px;
 }
 
-.legenda-umidade  p {
+.legenda-umidade p {
     font-size: 12px;
 }
 
@@ -379,29 +393,29 @@ body {
 /* GRAFICOS DA DASH */
 
 .container-grafico {
-  display: flex; 
-  flex-direction: column;
-  align-items: center;
-  width: 100%;   
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
 }
 
 .container-grafico .title_grafico {
-  width: 100%;
-  text-align: center;
-  margin: 0;             
-  padding: 12px;          
-  box-sizing: border-box;  /* Impede que o padding faça a barra passar de 100% */
+    width: 100%;
+    text-align: center;
+    margin: 0;
+    padding: 12px;
+    box-sizing: border-box;
+    /* Impede que o padding faça a barra passar de 100% */
 }
 
-.grafico {  
-  position: relative; 
-  width: 100%;       
-  height: 350px;
-  min-width: 0;      
-  background-color: #ffffff;
-  border-radius: 15px;
-  border: 2px solid #eae3f0;
-  margin: 20px 0;    
-  padding: 10px;   
+.grafico {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    min-width: 0;
+    background-color: #ffffff;
+    border-radius: 15px;
+    border: 2px solid #eae3f0;
+    margin: 20px 0;
+    padding: 10px;
 }
-
