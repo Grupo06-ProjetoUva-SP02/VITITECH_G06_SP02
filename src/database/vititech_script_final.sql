@@ -171,7 +171,9 @@ SELECT
 	DATE_FORMAT(MAX(data_horario), '%H:%i') AS horario_leitura_max,
     DATE_FORMAT(MIN(data_horario), '%H:%i') AS horario_leitura_min
 FROM medida
+JOIN sensor AS s ON fk_sensor = s.idSensor
 WHERE data_horario >= CURDATE() - INTERVAL 7 DAY
+AND s.fk_baia = 1
 GROUP BY WEEKDAY(data_horario), dia_semana
 ORDER BY WEEKDAY(data_horario);
 
@@ -196,9 +198,7 @@ LIMIT 1;
 
 select * from medida;
 DESC medida;
--- INSERT MEDIDA
-INSERT INTO medida (umidade, nivel_alerta, fk_sensor) VALUES 
-(65.5, 1, 1);
+
 
 -- SELECT RELATORIO ALERTAS DE TODAS AS BAIAS
 CREATE OR REPLACE VIEW vw_relatorio AS
@@ -328,5 +328,29 @@ SELECT
     JOIN propriedade AS p 
         ON b.fk_propriedade = p.idPropriedade
     WHERE fk_empresa = 1
+    AND idBaia = 2
+    ORDER BY m.data_horario DESC, m.idMedida DESC
+    LIMIT 1;
+    
+    SELECT * FROM medida
+    WHERE fk_sensor = 1
+    ORDER BY data_horario DESC
+    LIMIT 1;
+    
+    -- INSERT MEDIDA
+INSERT INTO medida (umidade, nivel_alerta, fk_sensor) VALUES 
+(41, 1, 2);
+
+SELECT 
+    m.umidade AS umidade_atual
+    FROM medida AS m
+    JOIN sensor AS s 
+    ON m.fk_sensor = s.idSensor
+    JOIN baia AS b 
+        ON s.fk_baia = b.idBaia
+    JOIN propriedade AS p 
+        ON b.fk_propriedade = p.idPropriedade
+    WHERE fk_empresa = 1
+    AND idBaia = 2
     ORDER BY m.data_horario DESC, m.idMedida DESC
     LIMIT 1;

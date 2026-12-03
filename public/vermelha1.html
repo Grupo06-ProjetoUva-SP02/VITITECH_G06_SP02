@@ -454,7 +454,10 @@
   }
 
   function atualizarGrafico(idBaia, dados, myChart) {
+    const idEmpresaVincular = sessionStorage.getItem("ID_USUARIO");
 
+    kpi_alerta(idEmpresaVincular, idBaia)
+    kpi_umidade(idEmpresaVincular, idBaia)
     fetch(`/dashboard/tempo-real/${idBaia}`, { cache: 'no-store' }).then(function (response) {
       if (response.ok) {
         response.json().then(function (novoRegistro) {
