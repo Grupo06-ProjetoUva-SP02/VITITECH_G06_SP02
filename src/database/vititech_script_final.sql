@@ -265,7 +265,7 @@ SELECT r.umidade, r.data_horario, r.nivel_alerta, r.idSensor, r.idBaia
     ORDER BY r.data_horario DESC;
 
 
-CREATE VIEW vw_kpi_alerta AS
+CREATE OR REPLACE VIEW vw_kpi_alerta AS
 SELECT
     e.idEmpresa,
     e.razao_social,
@@ -299,7 +299,8 @@ SELECT
             AND m.nivel_alerta >= 2
             THEN m.idMedida
         END
-    ) AS diferenca_alertas
+    ) AS diferenca_alertas,
+    idBaia
 
 FROM empresa AS e
 
@@ -316,7 +317,7 @@ LEFT JOIN medida AS m
 
     ON m.fk_sensor = s.idSensor
     
-GROUP BY e.idEmpresa, e.razao_social;
+GROUP BY e.idEmpresa, e.razao_social, idBaia;
 
 SELECT 
     m.umidade AS umidade_atual
@@ -354,3 +355,10 @@ SELECT
     AND idBaia = 2
     ORDER BY m.data_horario DESC, m.idMedida DESC
     LIMIT 1;
+    
+    USE vititech;
+    
+    SELECT 
+    *
+    FROM vw_kpi_alerta
+    WHERE idBaia = 2;

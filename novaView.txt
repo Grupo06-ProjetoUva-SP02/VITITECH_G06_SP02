@@ -1,0 +1,53 @@
+CREATE OR REPLACE VIEW vw_kpi_alerta AS
+SELECT
+    e.idEmpresa,
+    e.razao_social,
+
+    COUNT(
+        CASE
+            WHEN DATE(m.data_horario) = CURDATE()
+            AND m.nivel_alerta >= 2
+            THEN m.idMedida
+        END
+    ) AS alertas_hoje,
+
+    COUNT(
+        CASE
+            WHEN DATE(m.data_horario) = CURDATE() - INTERVAL 1 DAY
+            AND m.nivel_alerta >= 2
+            THEN m.idMedida
+        END
+    ) AS alertas_ontem,
+
+    COUNT(
+        CASE
+            WHEN DATE(m.data_horario) = CURDATE()
+            AND m.nivel_alerta >= 2
+            THEN m.idMedida
+        END
+    ) -
+    COUNT(
+        CASE
+            WHEN DATE(m.data_horario) = CURDATE() - INTERVAL 1 DAY
+            AND m.nivel_alerta >= 2
+            THEN m.idMedida
+        END
+    ) AS diferenca_alertas,
+    idBaia
+
+FROM empresa AS e
+
+LEFT JOIN propriedade AS p
+    ON p.fk_empresa = e.idEmpresa
+
+LEFT JOIN baia AS b
+    ON b.fk_propriedade = p.idPropriedade
+
+LEFT JOIN sensor AS s
+    ON s.fk_baia = b.idBaia
+
+LEFT JOIN medida AS m
+
+    ON m.fk_sensor = s.idSensor
+    
+GROUP BY e.idEmpresa, e.razao_social, idBaia;
