@@ -1,54 +1,55 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="#" />
-    <link rel="icon" type="image/svg+xml" href="../../assets/img/logo.svg" />
-    <link rel="stylesheet" href="dashboard.css" />
-    <!-- Importa o script do chartJS -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script>
-      function alternarMenu() {
-        const menu = document.getElementById("menu-lateral");
-        menu.classList.toggle("aberto");
-      }
-    </script>
 
-    <title>Perfil Vititech</title>
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="#" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/logo.svg" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <!-- Importa o script do chartJS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    function alternarMenu() {
+      const menu = document.getElementById("menu-lateral");
+      menu.classList.toggle("aberto");
+    }
+  </script>
 
-  <body>
-    <div class="janela">
-      <div class="header-left">
-        <button id="btn-menu" onclick="alternarMenu()">☰</button>
+  <title>Perfil Vititech</title>
+</head>
 
-        <!-- Barra lateral -->
-        <nav id="menu-lateral" class="btn-nav">
-          <div class="title">
-            <div class="icon">
-              <img src="../../assets/img/logo.svg" alt="" />
-            </div>
-            <h1>Vititech</h1>
+<body>
+  <div class="janela">
+    <div class="header-left">
+      <button id="btn-menu" onclick="alternarMenu()">☰</button>
+
+      <!-- Barra lateral -->
+      <nav id="menu-lateral" class="btn-nav">
+        <div class="title">
+          <div class="icon">
+            <img src="../../assets/img/logo.svg" alt="" />
           </div>
+          <h1>Vititech</h1>
+        </div>
 
-          <a href="visao_geral.html" class="ativo">
-            <img src="../../assets/img/visao_geral.svg" alt="" />Visão Geral
+        <a href="visao_geral.html" class="ativo">
+          <img src="../../assets/img/visao_geral.svg" alt="" />Visão Geral
+        </a>
+
+        <a href="/relatorio.html">
+          <img src="../../assets/img/relatorio.svg" alt="" />Relatórios
+        </a>
+
+        <div class="btn-layout">
+          <a href="../login.html" onclick="limparSessao()">
+            <img src="../../assets/img/icone_sair.svg" alt="" />Sair
           </a>
+        </div>
+      </nav>
+    </div>
 
-          <a href="/relatorio.html">
-            <img src="../../assets/img/relatorio.svg" alt="" />Relatórios
-          </a>
-
-          <div class="btn-layout">
-            <a href="../login.html" onclick="limparSessao()">
-              <img src="../../assets/img/icone_sair.svg" alt="" />Sair
-            </a>
-          </div>
-        </nav>
-      </div>
-
-      <!-- <div class="header right">
+    <!-- <div class="header right">
 
             <div class="title">
                 <h2 style="font-weight: 600; font-size: 18px;">Baias</h2>
@@ -76,377 +77,400 @@
             </div>
         </div> -->
 
-      <div class="header-right">
-        <div class="containerLegenda">
-          <a href="visao_geral.html" class="botaoVoltar">
-            <img src="../../assets/img/backButton.svg" alt="" />
-            <p>Voltar</p>
-          </a>
+    <div class="header-right">
+      <div class="containerLegenda">
+        <a href="visao_geral.html" class="botaoVoltar">
+          <img src="../../assets/img/backButton.svg" alt="" />
+          <p>Voltar</p>
+        </a>
 
-          <div
-            class="legenda-umidade"
-            role="group"
-            aria-label="Legenda da umidade"
-          >
-            <p><b>Faixas de Umidade:</b></p>
-            <span class="legenda-umidade__item">
-              <span
-                class="legenda-umidade__cor legenda-umidade__cor--bom"
-                aria-hidden="true"
-              ></span>
-              <strong>Bom</strong>
-              <span class="legenda-umidade__faixa">— 40% a 70%</span>
-            </span>
+        <div class="legenda-umidade" role="group" aria-label="Legenda da umidade">
+          <p><b>Faixas de Umidade:</b></p>
+          <span class="legenda-umidade__item">
+            <span class="legenda-umidade__cor legenda-umidade__cor--bom" aria-hidden="true"></span>
+            <strong>Bom</strong>
+            <span class="legenda-umidade__faixa">— 40% a 70%</span>
+          </span>
 
-            <span class="legenda-umidade__item">
-              <span
-                class="legenda-umidade__cor legenda-umidade__cor--atencao"
-                aria-hidden="true"
-              ></span>
-              <strong>Atenção</strong>
-              <span class="legenda-umidade__faixa">— entre 35% a 39%  ou entre 65% a 69% </span>
-            </span>
+          <span class="legenda-umidade__item">
+            <span class="legenda-umidade__cor legenda-umidade__cor--atencao" aria-hidden="true"></span>
+            <strong>Atenção</strong>
+            <span class="legenda-umidade__faixa">— entre 35% a 39% ou entre 65% a 69% </span>
+          </span>
 
-            <span class="legenda-umidade__item">
-              <span
-                class="legenda-umidade__cor legenda-umidade__cor--ruim"
-                aria-hidden="true"
-              ></span>
-              <strong>Ruim</strong>
-              <span class="legenda-umidade__faixa"
-                >— menor que 35% ou maior que 75%</span
-              >
-            </span>
-          </div>
+          <span class="legenda-umidade__item">
+            <span class="legenda-umidade__cor legenda-umidade__cor--ruim" aria-hidden="true"></span>
+            <strong>Ruim</strong>
+            <span class="legenda-umidade__faixa">— menor que 35% ou maior que 75%</span>
+          </span>
         </div>
+      </div>
 
-        <div class="kpis">
-          <div class="kpi estadoKpi">
-            <div>
-              <img class="imgKpi img-branco" src="assets/img/aguinha2.png" alt="Ícone de umidade" />
-            </div>
-            <div class="info-kpi kpi-texto-branco">
-                <p>Umidade Atual</p>
-                <h1 id="kpi_umidade"></h1>
-                <div class="cointainer-desc">
-                    <p class="text" id="faixa_umidade"></p>
-                </div>
-            </div>
+      <div class="kpis">
+        <div class="kpi estadoKpi">
+          <div>
+            <img class="imgKpi img-branco" src="assets/img/aguinha2.png" alt="Ícone de umidade" />
           </div>
-
-          <div class="kpi">
-            <div>
-              <img class="imgKpi" src="assets/img/alerta_kpi.png" alt="Ícone de alerta" />
-            </div>
-            <div class="info-kpi">
-              <p>Alertas de hoje</p>
-              <h1 id="kpi_alerta"></h1>
-              <p
-                style="color: rgb(98, 98, 98)"
-                class="text"
-                id="comparacaoAlerta"></p>
+          <div class="info-kpi kpi-texto-branco">
+            <p>Umidade Atual</p>
+            <h1 id="kpi_umidade"></h1>
+            <div class="cointainer-desc">
+              <p class="text" id="faixa_umidade"></p>
             </div>
           </div>
         </div>
 
-        <div class="container-grafico">
-          <div class="title_grafico">
-            <h2>Umidade do Solo em Tempo Real</h2>
+        <div class="kpi">
+          <div>
+            <img class="imgKpi" src="assets/img/alerta_kpi.png" alt="Ícone de alerta" />
           </div>
-          <div class="grafico">
-            <canvas id="umidadePeriodo"></canvas>
-          </div>
-        </div>
-
-        <div class="container-grafico">
-          <div class="title_grafico">
-            <h2>Incidência de maior e menor umidade do solo</h2>
-          </div>
-
-          <div class="grafico">
-            <canvas id="mediaPeriodo"></canvas>
+          <div class="info-kpi">
+            <p>Alertas de hoje</p>
+            <h1 id="kpi_alerta"></h1>
+            <p style="color: rgb(98, 98, 98)" class="text" id="comparacaoAlerta"></p>
           </div>
         </div>
       </div>
+
+      <div class="container-grafico">
+        <div class="title_grafico">
+          <h2>Umidade do Solo em Tempo Real</h2>
+        </div>
+        <div class="grafico">
+          <canvas id="umidadePeriodo"></canvas>
+        </div>
+      </div>
+
+      <div class="container-grafico">
+        <div class="title_grafico">
+          <h2>Incidência de maior e menor umidade do solo</h2>
+        </div>
+
+        <div class="grafico">
+          <canvas id="mediaPeriodo"></canvas>
+        </div>
+      </div>
     </div>
-  </body>
-  <script>
+  </div>
+</body>
+<script>
 
-    var totalAlertasHoje = document.getElementById(`kpi_alerta`);
-    var comparacaoAlertaOntem = document.getElementById(`comparacaoAlerta`);
+  var totalAlertasHoje = document.getElementById(`kpi_alerta`);
+  var comparacaoAlertaOntem = document.getElementById(`comparacaoAlerta`);
 
-    // Definição dos limites dos graficos.
-    const limiteInferior = 40;
-    const limiteSuperior = 70;
+  // Definição dos limites dos graficos.
+  const limiteInferior = 40;
+  const limiteSuperior = 70;
 
-    const graficos = {};
+  const graficos = {};
 
-    window.onload = function () {
-      // coloca as duas plotagens de grafico para a criaçao e o id do canvas
-      const idBaia = sessionStorage.ID_BAIA || 1;
-      obterDadosGrafico(idBaia, "tempo_real");
-      obterDadosGrafico(idBaia, "ultimas");
-    };
-  
+  window.onload = function () {
+    // coloca as duas plotagens de grafico para a criaçao e o id do canvas
+    const idBaia = sessionStorage.ID_BAIA || 1;
+    obterDadosGrafico(idBaia, "tempo_real");
+    obterDadosGrafico(idBaia, "ultimas");
+  };
 
-    var umidade_atual = document.getElementById(`kpi_umidade`);
 
-    var faixa_umidade = document.getElementById(`faixa_umidade`);
+  var umidade_atual = document.getElementById(`kpi_umidade`);
 
-    function kpi_alerta(idEmpresaVincular) {
-      fetch(`/dashboard/KpiAlerta/${idEmpresaVincular}`, { cache: "no-store" })
-        .then(function (response) {
-          if (response.ok) {
-            response.json().then(function (resposta) {
-              console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-  
-              totalAlertasHoje.textContent = resposta[0].alertas_hoje;
-  
-              if (resposta[0].diferenca_alertas > 0) {
-                comparacaoAlertaOntem.textContent = ` +${resposta[0].diferenca_alertas} comparado ao dia anterior`;
-              } else {
-                comparacaoAlertaOntem.textContent = `${resposta[0].diferenca_alertas} comparado ao dia anterior`;
-              }
-            });
-          } else {
-            console.error("Nenhum dado encontrado ou erro na API");
-          }
-        })
-        .catch(function (error) {
-          console.error(`Erro na obtenção dos dados p/ Kpi: ${error.message}`);
-        });
-    }
-    kpi_alerta(sessionStorage.getItem("ID_USUARIO"));
+  var faixa_umidade = document.getElementById(`faixa_umidade`);
 
-    function obterStatusUmidade(valor) {
+  function kpi_alerta(idEmpresaVincular) {
+    fetch(`/dashboard/KpiAlerta/${idEmpresaVincular}`, { cache: "no-store" })
+      .then(function (response) {
+        if (response.ok) {
+          response.json().then(function (resposta) {
+            console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+
+            totalAlertasHoje.textContent = resposta[0].alertas_hoje;
+
+            if (resposta[0].diferenca_alertas > 0) {
+              comparacaoAlertaOntem.textContent = ` +${resposta[0].diferenca_alertas} comparado ao dia anterior`;
+            } else {
+              comparacaoAlertaOntem.textContent = `${resposta[0].diferenca_alertas} comparado ao dia anterior`;
+            }
+          });
+        } else {
+          console.error("Nenhum dado encontrado ou erro na API");
+        }
+      })
+      .catch(function (error) {
+        console.error(`Erro na obtenção dos dados p/ Kpi: ${error.message}`);
+      });
+  }
+  kpi_alerta(sessionStorage.getItem("ID_USUARIO"));
+
+  function obterStatusUmidade(valor) {
     const umidade = Number(valor);
     if (umidade >= 40 && umidade <= 70) return 'bom';
     if ((umidade >= 35 && umidade < 40) || (umidade > 70 && umidade <= 75)) return 'atencao';
     return 'ruim';
-}
+  }
 
-    function kpi_umidade(idEmpresaVincular) {
-        fetch(`/dashboard/KpiUmidade/${idEmpresaVincular}`, { cache: 'no-store' }).then(function (response) {
-            if (response.ok) {
-                response.json().then(function (resposta) {
-                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+  function kpi_umidade(idEmpresaVincular) {
+    fetch(`/dashboard/KpiUmidade/${idEmpresaVincular}`, { cache: 'no-store' }).then(function (response) {
+      if (response.ok) {
+        response.json().then(function (resposta) {
+          console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
 
-                    umidade_atual.textContent = `${resposta[0].umidade_atual}%`;
+          umidade_atual.textContent = `${resposta[0].umidade_atual}%`;
 
-                    const cardUmidade = document.querySelector('.kpi.estadoKpi');
+          const cardUmidade = document.querySelector('.kpi.estadoKpi');
 
-                    const status = obterStatusUmidade(resposta[0].umidade_atual);
+          const status = obterStatusUmidade(resposta[0].umidade_atual);
 
-                    cardUmidade.classList.remove('kpi-status-bom', 'kpi-status-atencao', 'kpi-status-ruim');
+          cardUmidade.classList.remove('kpi-status-bom', 'kpi-status-atencao', 'kpi-status-ruim');
 
-                    cardUmidade.classList.add(`kpi-status-${status}`);
+          cardUmidade.classList.add(`kpi-status-${status}`);
 
-                    if(resposta[0].umidade_atual >= 40 && resposta[0].umidade_atual <= 70) {
-                        faixa_umidade.textContent = `A faixa de umidade está no ideal`;
-                        faixa_umidade.style.backgroundColor = "#228846";
-                        faixa_umidade.style.color = "white"; 
-                        faixa_umidade.style.padding = "10px";
-                        faixa_umidade.style.borderRadius = "10px";
-                    } 
-                    else if ((resposta[0].umidade_atual >= 35 && resposta[0].umidade_atual < 40) || (resposta[0].umidade_atual > 70 && resposta[0].umidade_atual <= 75)) {
-                        faixa_umidade.textContent = `A faixa de umidade está em atenção`;
-                        faixa_umidade.style.backgroundColor = "#F4C624";
-                        faixa_umidade.style.color = "white"; 
-                        faixa_umidade.style.padding = "10px";
-                        faixa_umidade.style.borderRadius = "10px";
-                    } else {
-                        faixa_umidade.textContent = `A faixa de umidade está ruim`;
-                        faixa_umidade.style.backgroundColor = "#971625";
-                        faixa_umidade.style.backgroundColor = "#";
-                        faixa_umidade.style.color = "white"; 
-                        faixa_umidade.style.padding = "10px";
-                        faixa_umidade.style.borderRadius = "10px";
-                    }
+          if (resposta[0].umidade_atual >= 40 && resposta[0].umidade_atual <= 70) {
+            faixa_umidade.textContent = `A faixa de umidade está no ideal`;
+            faixa_umidade.style.backgroundColor = "#228846";
+            faixa_umidade.style.color = "white";
+            faixa_umidade.style.padding = "10px";
+            faixa_umidade.style.borderRadius = "10px";
+          }
+          else if ((resposta[0].umidade_atual >= 35 && resposta[0].umidade_atual < 40) || (resposta[0].umidade_atual > 70 && resposta[0].umidade_atual <= 75)) {
+            faixa_umidade.textContent = `A faixa de umidade está em atenção`;
+            faixa_umidade.style.backgroundColor = "#F4C624";
+            faixa_umidade.style.color = "white";
+            faixa_umidade.style.padding = "10px";
+            faixa_umidade.style.borderRadius = "10px";
+          } else {
+            faixa_umidade.textContent = `A faixa de umidade está ruim`;
+            faixa_umidade.style.backgroundColor = "#971625";
+            faixa_umidade.style.backgroundColor = "#";
+            faixa_umidade.style.color = "white";
+            faixa_umidade.style.padding = "10px";
+            faixa_umidade.style.borderRadius = "10px";
+          }
 
-                });
-            } else {
-                console.error('Nenhum dado encontrado ou erro na API');
-            }
-        })
-            .catch(function (error) {
-                console.error(`Erro na obtenção dos dados p/ Kpi: ${error.message}`);
-            });
-    } kpi_umidade(sessionStorage.getItem('ID_USUARIO'))
+        });
+      } else {
+        console.error('Nenhum dado encontrado ou erro na API');
+      }
+    })
+      .catch(function (error) {
+        console.error(`Erro na obtenção dos dados p/ Kpi: ${error.message}`);
+      });
+  } kpi_umidade(sessionStorage.getItem('ID_USUARIO'))
 
-    let proximaAtualizacao;
+  let proximaAtualizacao;
 
-    function obterDadosGrafico(idBaia, tipoGrafico) {
+  function obterDadosGrafico(idBaia, tipoGrafico) {
 
-        let rota = "";
+    let rota = "";
 
-        if (tipoGrafico == "ultimas") { // e a rota que ele pega para emcaminhar o grafico
-            rota = `/dashboard/ultimas/${idBaia}`;
-        }
-        if (tipoGrafico == "tempo_real") { // e a rota que ele pega para emcaminhar o grafico
-            rota = `/dashboard/tempo-real/${idBaia}`;
-        }
-
-        if (proximaAtualizacao != undefined && tipoGrafico == "tempo_real") {
-            clearTimeout(proximaAtualizacao);
-        }
-
-        fetch(rota, { cache: 'no-store' }).then(function (response) { // busca os dados do banco e lista que usaremos mais na frente
-            if (response.ok) {
-                response.json().then(function (resposta) {
-                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-
-                    plotarGrafico(resposta, idBaia, tipoGrafico);
-                });
-            } else {
-                console.error('Nenhum dado encontrado ou erro na API');
-            }
-        })
-            .catch(function (error) {
-                console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
-            });
+    if (tipoGrafico == "ultimas") { // e a rota que ele pega para emcaminhar o grafico
+      rota = `/dashboard/ultimas/${idBaia}`;
+    }
+    if (tipoGrafico == "tempo_real") { // e a rota que ele pega para emcaminhar o grafico
+      rota = `/dashboard/tempo-real/${idBaia}`;
     }
 
-    function plotarGrafico(resposta, idBaia, tipoGrafico) {  // aqui começa a criar o grafico
-
-        console.log('iniciando plotagem do gráfico...');
-
-        let labels = [];
-
-        let dados = {
-            labels: labels,
-            datasets: []
-        };
-
-        let idCanvas = ""; // id do canvas começa vazio para poder deixar a plotagem de dois graficos ao mesmo tempo e ir alterrando
-        let tipoChart = "line";
-
-        if (tipoGrafico == "tempo_real") {  
-            idCanvas = "umidadePeriodo";
-            tipoChart = "line";
-// esse if direciona os dados para um grafico e muda as configuraçoes 
-            let umidade_real = [];
-
-            for (i = 0; i < resposta.length; i++) { // for de plotagem labels e a parte de baixo do grafico
-                var registro = resposta[i];
-                labels.push(registro.momento_grafico);
-                umidade_real.push(registro.umidade); // lista que faz a parte de cima  
-                // dica usa os dados que voce ja tem aqui para criar a kpi que falta 
-            }
-
-            dados.datasets.push({
-                label: 'Umidade',
-                data: umidade_real,
-                borderColor: '#8d4899',
-                backgroundColor: 'rgba(141, 72, 153, 0.2)',
-                fill: true,
-                tension: 0.3
-            });
-
-        } else if (tipoGrafico == "ultimas") { // muda as outras configuraçoes  e plota o outro grafico 
-            idCanvas = "mediaPeriodo";
-            tipoChart = "bar";
-
-            let umidade_max = [];
-            let umidade_min = [];
-            let hora_leitura = [];
-
-            for (i = 0; i < resposta.length; i++) { // da os dados de plotagem 
-                var registro = resposta[i];
-                labels.push(registro.dia_semana); // pega do banco e plota com as semanas 
-                umidade_max.push(registro.umidade_maxima);
-                umidade_min.push(registro.umidade_minima);
-                hora_leitura.push(registro.horario_leitura);
-                console.log("oi: ", registro)
-            }
-
-            dados.datasets.push(
-                {
-                    label: 'Umidade Máxima',
-                    data: umidade_max,
-                    backgroundColor: '#4caf50'
-                },
-                {
-                    label: 'Umidade Mínima',
-                    data: umidade_min,
-                    backgroundColor: '#e53935'
-                }
-            );
-        }
-
-        var config = {
-            type: tipoChart,
-            data: dados,
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: "bottom"
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        max: 100
-                    }
-                }
-            }
-        };
-
-        let myChart = new Chart(
-            document.getElementById(idCanvas),
-            config
-        );
-
-        if (tipoGrafico == "tempo_real") {
-            setTimeout(() => atualizarGrafico(idBaia, dados, myChart), 2000);
-        }
+    if (proximaAtualizacao != undefined && tipoGrafico == "tempo_real") {
+      clearTimeout(proximaAtualizacao);
     }
 
-    function atualizarGrafico(idBaia, dados, myChart) { 
+    fetch(rota, { cache: 'no-store' }).then(function (response) { // busca os dados do banco e lista que usaremos mais na frente
+      if (response.ok) {
+        response.json().then(function (resposta) {
+          console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
 
-        fetch(`/dashboard/tempo-real/${idBaia}`, { cache: 'no-store' }).then(function (response) {
-            if (response.ok) {
-                response.json().then(function (novoRegistro) {
+          plotarGrafico(resposta, idBaia, tipoGrafico);
+        });
+      } else {
+        console.error('Nenhum dado encontrado ou erro na API');
+      }
+    })
+      .catch(function (error) {
+        console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+      });
+  }
 
-                    console.log(`Dados recebidos: ${JSON.stringify(novoRegistro)}`);
-                    console.log(`Dados atuais do gráfico:`);
-                    console.log(dados);
+  const horariosNasBarras = {
+    id: 'horariosNasBarras',
 
-                    if (novoRegistro[0].momento_grafico == dados.labels[dados.labels.length - 1]) {
-                        console.log("---------------------------------------------------------------")
-                        console.log("Como não há dados novos para captura, o gráfico não atualizará.")
-                        console.log("Horário do novo dado capturado:")
-                        console.log(novoRegistro[0].momento_grafico)
-                        console.log("Horário do último dado capturado:")
-                        console.log(dados.labels[dados.labels.length - 1])
-                        console.log("---------------------------------------------------------------")
-                    } else {
-                        // tirando e colocando valores no gráfico
-                        dados.labels.shift(); // apagar o primeiro
-                        dados.labels.push(novoRegistro[0].momento_grafico); // incluir um novo momento
+    afterDatasetsDraw(grafico) {
+      const pincel = grafico.ctx;
 
-                        dados.datasets[0].data.shift();  // apagar o primeiro de umidade
-                        dados.datasets[0].data.push(novoRegistro[0].umidade); // incluir uma nova medida de umidade
+      pincel.save();
+      pincel.font = '12px Arial';
+      pincel.fillStyle = '#333';
+      pincel.textAlign = 'center';
+      pincel.textBaseline = 'bottom';
 
-                        myChart.update();
-                    }
+      for (let i = 0; i < grafico.data.datasets.length; i++) {
+        if (grafico.isDatasetVisible(i)) {
+          const dados = grafico.data.datasets[i];
+          const barras = grafico.getDatasetMeta(i).data;
 
-                    // Altere aqui o valor em ms se quiser que o gráfico atualize mais rápido ou mais devagar
-                    proximaAtualizacao = setTimeout(() => atualizarGrafico(idBaia, dados, myChart), 2000);
-                });
-            } else {
-                console.error('Nenhum dado encontrado ou erro na API');
-                // Altere aqui o valor em ms se quiser que o gráfico atualize mais rápido ou mais devagar
-                proximaAtualizacao = setTimeout(() => atualizarGrafico(idBaia, dados, myChart), 2000);
+          for (let j = 0; j < barras.length; j++) {
+            if (dados.horarios && dados.horarios[j] &&
+              dados.data[j] != null) {
+              pincel.fillText(
+                dados.horarios[j],
+                barras[j].x,
+                barras[j].y - 6
+              );
             }
-        })
-            .catch(function (error) {
-                console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
-            });
+          }
+        }
+      }
 
+      pincel.restore();
     }
-  </script>
+  };
+
+  function plotarGrafico(resposta, idBaia, tipoGrafico) {  // aqui começa a criar o grafico
+
+    console.log('iniciando plotagem do gráfico...');
+
+    let labels = [];
+
+    let dados = {
+      labels: labels,
+      datasets: []
+    };
+
+    let idCanvas = ""; // id do canvas começa vazio para poder deixar a plotagem de dois graficos ao mesmo tempo e ir alterrando
+    let tipoChart = "line";
+
+    if (tipoGrafico == "tempo_real") {
+      idCanvas = "umidadePeriodo";
+      tipoChart = "line";
+      // esse if direciona os dados para um grafico e muda as configuraçoes 
+      let umidade_real = [];
+
+      for (i = 0; i < resposta.length; i++) { // for de plotagem labels e a parte de baixo do grafico
+        var registro = resposta[i];
+        labels.push(registro.momento_grafico);
+        umidade_real.push(registro.umidade); // lista que faz a parte de cima  
+        // dica usa os dados que voce ja tem aqui para criar a kpi que falta 
+      }
+
+      dados.datasets.push({
+        label: 'Umidade',
+        data: umidade_real,
+        borderColor: '#8d4899',
+        backgroundColor: 'rgba(141, 72, 153, 0.2)',
+        fill: true,
+        tension: 0.3
+      });
+
+    } else if (tipoGrafico == "ultimas") { // muda as outras configuraçoes  e plota o outro grafico 
+      idCanvas = "mediaPeriodo";
+      tipoChart = "bar";
+
+      let umidade_max = [];
+      let umidade_min = [];
+      let horario_leitura_max = [];
+      let horario_leitura_min = [];
+
+      for (i = 0; i < resposta.length; i++) { // da os dados de plotagem 
+        var registro = resposta[i];
+        labels.push(registro.dia_semana); // pega do banco e plota com as semanas 
+        umidade_max.push(registro.umidade_maxima);
+        umidade_min.push(registro.umidade_minima);
+        horario_leitura_max.push(registro.horario_leitura_max);
+        horario_leitura_min.push(registro.horario_leitura_min);
+        console.log("oi: ", registro)
+      }
+
+      dados.datasets.push(
+        {
+          label: 'Umidade Máxima',
+          data: umidade_max,
+          horarios: horario_leitura_max,
+          backgroundColor: '#4caf50'
+        },
+        {
+          label: 'Umidade Mínima',
+          data: umidade_min,
+          horarios: horario_leitura_min,
+          backgroundColor: '#e53935'
+        }
+      );
+    }
+
+    var config = {
+      type: tipoChart,
+      data: dados,
+
+      plugins: tipoGrafico == 'ultimas' ? [horariosNasBarras] : [],
+
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: true,
+            position: "bottom"
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100
+          }
+        }
+      }
+    };
+
+    let myChart = new Chart(
+      document.getElementById(idCanvas),
+      config
+    );
+
+    if (tipoGrafico == "tempo_real") {
+      setTimeout(() => atualizarGrafico(idBaia, dados, myChart), 2000);
+    }
+  }
+
+  function atualizarGrafico(idBaia, dados, myChart) {
+
+    fetch(`/dashboard/tempo-real/${idBaia}`, { cache: 'no-store' }).then(function (response) {
+      if (response.ok) {
+        response.json().then(function (novoRegistro) {
+
+          console.log(`Dados recebidos: ${JSON.stringify(novoRegistro)}`);
+          console.log(`Dados atuais do gráfico:`);
+          console.log(dados);
+
+          if (novoRegistro[0].momento_grafico == dados.labels[dados.labels.length - 1]) {
+            console.log("---------------------------------------------------------------")
+            console.log("Como não há dados novos para captura, o gráfico não atualizará.")
+            console.log("Horário do novo dado capturado:")
+            console.log(novoRegistro[0].momento_grafico)
+            console.log("Horário do último dado capturado:")
+            console.log(dados.labels[dados.labels.length - 1])
+            console.log("---------------------------------------------------------------")
+          } else {
+            // tirando e colocando valores no gráfico
+            dados.labels.shift(); // apagar o primeiro
+            dados.labels.push(novoRegistro[0].momento_grafico); // incluir um novo momento
+
+            dados.datasets[0].data.shift();  // apagar o primeiro de umidade
+            dados.datasets[0].data.push(novoRegistro[0].umidade); // incluir uma nova medida de umidade
+
+            myChart.update();
+          }
+
+          // Altere aqui o valor em ms se quiser que o gráfico atualize mais rápido ou mais devagar
+          proximaAtualizacao = setTimeout(() => atualizarGrafico(idBaia, dados, myChart), 2000);
+        });
+      } else {
+        console.error('Nenhum dado encontrado ou erro na API');
+        // Altere aqui o valor em ms se quiser que o gráfico atualize mais rápido ou mais devagar
+        proximaAtualizacao = setTimeout(() => atualizarGrafico(idBaia, dados, myChart), 2000);
+      }
+    })
+      .catch(function (error) {
+        console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+      });
+
+  }
+</script>
+
 </html>
-

@@ -14,8 +14,7 @@ function incidenciaMaiorMenor() {
             WHEN 6 THEN 'Domingo'
         END AS dia_semana,
         MIN(umidade) AS umidade_minima,
-        MAX(umidade) AS umidade_maxima,
-	    DATE_FORMAT(MAX(data_horario), '%H:%i') as horario_leitura
+        MAX(umidade) AS umidade_maxima
     FROM medida
     WHERE data_horario >= CURDATE() - INTERVAL 7 DAY
     GROUP BY WEEKDAY(data_horario), dia_semana
@@ -52,7 +51,9 @@ function buscarUltimasMedidas(idBaia) {
                 WHEN 6 THEN 'Domingo'
                 END AS dia_semana,
             MIN(m.umidade) AS umidade_minima,
-            MAX(m.umidade) AS umidade_maxima
+            MAX(m.umidade) AS umidade_maxima,
+            DATE_FORMAT(MAX(m.data_horario), '%H:%i') AS horario_leitura_max,
+            DATE_FORMAT(MIN(data_horario), '%H:%i') AS horario_leitura_min
         FROM medida m
         JOIN sensor s ON m.fk_sensor = s.idSensor
         WHERE s.fk_baia = ${idBaia}
