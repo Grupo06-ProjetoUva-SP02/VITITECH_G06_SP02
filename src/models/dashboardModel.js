@@ -28,7 +28,7 @@ ORDER BY WEEKDAY(data_horario);
     return database.executar(instrucaoSql);
 }
 
-function KpiAlerta(idEmpresaVincular) {
+function KpiAlerta(idEmpresaVincular, idBaia) {
     console.log("ACESSEI O AVISO  MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function listar()");
 
     var instrucaoSql = `
@@ -36,6 +36,7 @@ function KpiAlerta(idEmpresaVincular) {
     *
     FROM vw_kpi_alerta
     WHERE idEmpresa = ${idEmpresaVincular}
+    AND idBaia = ${idBaia}
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);

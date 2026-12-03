@@ -10,6 +10,7 @@ function incidenciaMaiorMenor(req, res) {
 
 function KpiAlerta(req, res) {
     var idEmpresaVincular = req.params.idEmpresaVincular;
+    var idBaia = req.params.idBaia;
 
     console.log(idEmpresaVincular);
 
@@ -18,7 +19,7 @@ function KpiAlerta(req, res) {
         return res.status(400).send("idEmpresaVincular está undefined!");
     } else {
 
-        dashboardModel.KpiAlerta(idEmpresaVincular)
+        dashboardModel.KpiAlerta(idEmpresaVincular, idBaia)
             .then(
                 function (resultado) {
                     res.json(resultado);
