@@ -149,14 +149,14 @@
                 let icone = "";
                 let link = "pagina_user.html";
 
-                if (qtdAlertas >= 10) {
+                if (qtdAlertas >= 30) {
                     classeCard = "critico";
                     textoStatus = `Stress Hídrico Elevado (${qtdAlertas} alertas)`;
                     classeBotao = "bnt_critico";
                     textoBotao = "ESTADO CRÍTICO";
                     icone = "assets/img/atencao.png";
                     link = "vermelha1.html";
-                } else if (qtdAlertas >= 5) {
+                } else if (qtdAlertas >= 20) {
                     classeCard = "monitoramento";
                     textoStatus = `Possível Risco Hídrico (${qtdAlertas} alertas)`;
                     classeBotao = "bnt_monitorar";
@@ -164,7 +164,7 @@
                     icone = "assets/img/relogio-de-ponto.png";
                     link = "vermelha1.html";
 
-                } else if (qtdAlertas <= 3) {
+                } else if (qtdAlertas <= 5) {
                     classeCard = "ideal";
                     textoStatus = `Umidade Ideal (${qtdAlertas} alertas)`;
                     classeBotao = "btn_ideal";

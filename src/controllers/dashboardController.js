@@ -81,6 +81,7 @@ function buscarMedidasEmTempoReal(req, res) {
 
 function KpiUmidade(req, res) {
     var idEmpresaVincular = req.params.idEmpresaVincular;
+    var idBaia = req.params.idBaia
 
     console.log(idEmpresaVincular);
 
@@ -89,7 +90,7 @@ function KpiUmidade(req, res) {
         return res.status(400).send("idEmpresaVincular está undefined!");
     } else {
 
-        dashboardModel.KpiUmidade(idEmpresaVincular)
+        dashboardModel.KpiUmidade(idEmpresaVincular, idBaia)
             .then(
                 function (resultado) {
                     res.json(resultado);

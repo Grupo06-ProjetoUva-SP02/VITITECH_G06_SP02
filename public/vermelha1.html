@@ -84,6 +84,14 @@
           <p>Voltar</p>
         </a>
 
+        <div class="baias">
+          <label for="slct_baia">Selecione a baia:</label>
+          <select id="slct_baia" onchange="trocarBaia()">
+            <option value="1">Baia 01</option>
+            <option value="2">Baia 02</option>
+          </select>
+        </div>
+
         <div class="legenda-umidade" role="group" aria-label="Legenda da umidade">
           <p><b>Faixas de Umidade:</b></p>
           <span class="legenda-umidade__item">
@@ -166,18 +174,31 @@
 
   window.onload = function () {
     // coloca as duas plotagens de grafico para a criaçao e o id do canvas
-    const idBaia = sessionStorage.ID_BAIA || 1;
+    const idBaia = 1;
     obterDadosGrafico(idBaia, "tempo_real");
     obterDadosGrafico(idBaia, "ultimas");
+    document.getElementById("slct_baia").value = "1"
+    trocarBaia()
   };
+
+  function trocarBaia() {
+    const idBaia = slct_baia.value || 1;
+    const SelectBaia = document.getElementById("slct_baia");
+    const idEmpresaVincular = sessionStorage.getItem("ID_USUARIO");
+    obterDadosGrafico(idBaia, "tempo_real");
+    obterDadosGrafico(idBaia, "ultimas");
+    kpi_umidade(idEmpresaVincular, idBaia);
+    kpi_alerta(idEmpresaVincular, idBaia);
+
+  }
 
 
   var umidade_atual = document.getElementById(`kpi_umidade`);
 
   var faixa_umidade = document.getElementById(`faixa_umidade`);
 
-  function kpi_alerta(idEmpresaVincular) {
-    fetch(`/dashboard/KpiAlerta/${idEmpresaVincular}`, { cache: "no-store" })
+  function kpi_alerta(idEmpresaVincular, idBaia) {
+    fetch(`/dashboard/KpiAlerta/${idEmpresaVincular}/${idBaia}`, { cache: "no-store" })
       .then(function (response) {
         if (response.ok) {
           response.json().then(function (resposta) {
@@ -208,8 +229,8 @@
     return 'ruim';
   }
 
-  function kpi_umidade(idEmpresaVincular) {
-    fetch(`/dashboard/KpiUmidade/${idEmpresaVincular}`, { cache: 'no-store' }).then(function (response) {
+  function kpi_umidade(idEmpresaVincular, idBaia) {
+    fetch(`/dashboard/KpiUmidade/${idEmpresaVincular}/${idBaia}`, { cache: 'no-store' }).then(function (response) {
       if (response.ok) {
         response.json().then(function (resposta) {
           console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
@@ -418,10 +439,14 @@
       }
     };
 
-    let myChart = new Chart(
-      document.getElementById(idCanvas),
-      config
-    );
+    const canvas = document.getElementById(idCanvas);
+    const graficoAnterior = Chart.getChart(canvas)
+
+    if(graficoAnterior){
+      graficoAnterior.destroy()
+    }
+
+    const myChart = new Chart(canvas, config)
 
     if (tipoGrafico == "tempo_real") {
       setTimeout(() => atualizarGrafico(idBaia, dados, myChart), 2000);
