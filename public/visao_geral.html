@@ -121,9 +121,20 @@
 
     function plotarGrafico(resposta) {
         if (resposta != null) {
+            let inicioHoje = new Date();
+            inicioHoje.setHours(0, 0, 0, 0);
+            let inicioAmanha = new Date(inicioHoje);
+            inicioAmanha.setDate(inicioAmanha.getDate() + 1);
+
+            // Soma os alertas de hoje de todas as baias da propriedade.
+            let alertasHoje = resposta.alertas.filter(function (alerta) {
+                let dataAlerta = new Date(alerta.data_horario);
+                return dataAlerta >= inicioHoje && dataAlerta < inicioAmanha;
+            });
+
             listaPropriedades.push({
                 filial: resposta.propriedade.filial,
-                qtdAlertas: resposta.alertas.length
+                qtdAlertas: alertasHoje.length
             });
         }
 
@@ -151,14 +162,14 @@
 
                 if (qtdAlertas >= 30) {
                     classeCard = "critico";
-                    textoStatus = `Stress Hídrico Elevado (${qtdAlertas} alertas)`;
+                    textoStatus = `Stress Hídrico Elevado`;
                     classeBotao = "bnt_critico";
                     textoBotao = "ESTADO CRÍTICO";
                     icone = "assets/img/atencao.png";
                     link = "vermelha1.html";
                 } else if (qtdAlertas >= 20) {
                     classeCard = "monitoramento";
-                    textoStatus = `Possível Risco Hídrico (${qtdAlertas} alertas)`;
+                    textoStatus = `Possível Risco Hídrico`;
                     classeBotao = "bnt_monitorar";
                     textoBotao = "MONITORAMENTO";
                     icone = "assets/img/relogio-de-ponto.png";
@@ -166,7 +177,7 @@
 
                 } else if (qtdAlertas <= 5) {
                     classeCard = "ideal";
-                    textoStatus = `Umidade Ideal (${qtdAlertas} alertas)`;
+                    textoStatus = `Umidade Ideal`;
                     classeBotao = "btn_ideal";
                     textoBotao = "NORMAL";
                     icone = "assets/img/verificar.png";
@@ -174,7 +185,7 @@
 
                 } else {
                     classeCard = "monitoramento";
-                    textoStatus = `Atenção Moderada (${qtdAlertas} alertas)`;
+                    textoStatus = `Atenção Moderada`;
                     classeBotao = "bnt_monitorar";
                     textoBotao = "MONITORAMENTO";
                     icone = "assets/img/relogio-de-ponto.png";
@@ -185,6 +196,7 @@
                 cardsPropriedades.innerHTML += `
                     <div class="${classeCard}">
                         <p class="propriedade"><b>${nomeFilial}</b></p>
+                        <p class="status">Alertas de hoje: ${qtdAlertas}</p>
                         <p class="status">Status</p>
                         <span>${textoStatus}</span>
                         <div class="${classeBotao}">
