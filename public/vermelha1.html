@@ -28,7 +28,7 @@
       <nav id="menu-lateral" class="btn-nav">
         <div class="title">
           <div class="icon">
-            <img src="../../assets/img/logo.svg" alt="" />
+            <img style="margin-left: -17px;" src="../../assets/img/logo.svg" alt="" />
           </div>
           <h1>Vititech</h1>
         </div>
@@ -428,12 +428,42 @@
           legend: {
             display: true,
             position: "bottom"
-          }
+          },
         },
         scales: {
           y: {
             beginAtZero: true,
-            max: 100
+            max: 100,
+
+            ticks: {
+              stepSize: 10
+            },
+
+            grid: {
+              color: function (context) {
+                const valor = context.tick.value;
+
+                if (tipoGrafico == "tempo_real") {
+                  if (valor == limiteInferior) return '#e53935';
+                  if (valor == limiteSuperior) return '#e53935';
+                }
+
+                return 'rgba(0, 0, 0, 0.1)';
+              },
+
+              lineWidth: function (context) {
+                const valor = context.tick.value;
+
+                if (
+                  tipoGrafico == "tempo_real" &&
+                  (valor == limiteInferior || valor == limiteSuperior)
+                ) {
+                  return 2;
+                }
+
+                return 1;
+              }
+            }
           }
         }
       }
@@ -442,7 +472,7 @@
     const canvas = document.getElementById(idCanvas);
     const graficoAnterior = Chart.getChart(canvas)
 
-    if(graficoAnterior){
+    if (graficoAnterior) {
       graficoAnterior.destroy()
     }
 
@@ -450,6 +480,9 @@
 
     if (tipoGrafico == "tempo_real") {
       setTimeout(() => atualizarGrafico(idBaia, dados, myChart), 2000);
+
+
+
     }
   }
 
